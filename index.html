@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/frame-trust.js"></script>
+  <script src="js/map-settings.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/release-data.js"></script>
+  <script src="js/data-status.js"></script>
+  <script src="js/ambient-audio.js"></script>
+  <title>浮生图志 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="data/studio-mark.svg">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/source-drop.css">
+  <link rel="stylesheet" href="css/import-diagnostics.css">
+  <script src="js/source-drop.js" data-host></script>
+</head>
+<body>
+  <div id="home">
+    <header class="studio-topbar">
+      <div class="home-inner nav-inner">
+        <h1 class="brand"><img src="data/studio-mark.svg" width="38" height="38" alt="">浮生图志<span>Lifelong Journey</span></h1>
+        <nav class="nav-actions" aria-label="图志设置">
+          <div class="home-themes" role="group" aria-label="全局外观">
+            <button data-theme-choice="cosmos" aria-label="苍穹" title="苍穹"><svg viewBox="0 0 24 24"><path d="M20.7 13.5A9 9 0 0 1 10.5 3.3a9 9 0 1 0 10.2 10.2Z"/><path d="M17 3v6m-3-3h6"/></svg><span>苍穹</span></button>
+            <button data-theme-choice="porcelain" aria-label="瓷白" title="瓷白"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>瓷白</span></button>
+          </div>
+          <div class="home-audio">
+            <button type="button" data-audio-toggle data-audio-full aria-label="背景轻音乐" title="背景轻音乐"></button>
+            <div class="home-audio-pop" role="group" aria-label="背景音量">
+              <span>轻音音量</span>
+              <input type="range" min="0" max="100" step="2" value="32" data-audio-volume aria-label="背景轻音乐音量">
+              <output data-audio-vol-label>32%</output>
+            </div>
+          </div>
+          <button id="profileBtn" aria-label="个人配置" title="个人配置"><svg><use href="#settings"/></svg><span>个人配置</span></button>
+          <button id="homeBasketBtn" aria-label="补丁篮" title="补丁篮"><svg><use href="#layers"/></svg><span>补丁篮</span><b id="basketCount">0</b></button>
+        </nav>
+      </div>
+    </header>
+    <main class="home-inner">
+      <p class="release-data-note" data-release-data="all" role="note" hidden></p>
+      <section class="atlas-hero" aria-label="足迹星图">
+        <canvas id="atlasSky" aria-hidden="true"></canvas>
+        <div class="atlas-interactive" tabindex="0" role="group" aria-label="足迹地球，拖拽或方向键旋转，双击或按回车设置连线，Home 键复位，长按或按 M 抽取回忆" aria-keyshortcuts="M" title="长按，有流星经过"></div>
+        <div class="hero-content">
+          <div class="overline">LIFELONG JOURNEY</div>
+          <h2>浮生图志</h2>
+          <p>在地球上回看走过的路，<br>在空间与时间的坐标中读懂你的旅程</p>
+          <div class="atlas-actions">
+            <button class="atlas-primary" onclick="openTool('viewer')">进入星图 <svg><use href="#arrow"/></svg></button>
+            <button onclick="openTool('viewer', 'story')"><svg><use href="#play"/></svg>漫游总结</button>
+            <button onclick="openTool('viewer', 'geography')"><svg><use href="#layers"/></svg>地理图鉴</button>
+          </div>
+          <small class="source-hint"><b>拖到页面任意位置即可导入</b><br>GPS 足迹、Rond 停留日志、交通台账 CSV 可混合拖入</small>
+        </div>
+        <canvas id="memorySky" width="1" height="1" aria-hidden="true"></canvas>
+        <article id="memoryCard" aria-live="polite" hidden>
+          <div class="overline">MEMORY POSTCARD</div>
+          <time></time><h2></h2><p></p>
+          <div class="atlas-actions">
+            <button class="atlas-primary" id="memoryOpen"></button>
+            <button id="memoryNext">再抽一张</button>
+            <button id="memoryClose" aria-label="关闭回忆与流星雨" title="关闭 · Esc">×</button>
+          </div>
+        </article>
+        <div class="atlas-zoom">
+          <button id="atlasPlus" aria-label="放大地球" title="放大">+</button>
+          <button id="atlasMinus" aria-label="缩小地球" title="缩小">−</button>
+          <button id="routeSummary" aria-haspopup="dialog" aria-controls="routeDialog" aria-label="地球连线设置" title="连线设置 · 双击地球也可打开"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="6" r="3"/><path d="M5 14Q5 4 16 6"/></svg></button>
+        </div>
+        <button id="atlasReset" aria-label="复位地球" title="拖动旋转地球，点击复位"><svg><use href="#rotate"/></svg><span id="atlasCoords"></span></button>
+      </section>
+      <dialog id="routeDialog" aria-labelledby="routeTitle">
+        <header><h2 id="routeTitle">从家出发，看向远方</h2><button id="routeClose" aria-label="关闭">×</button></header>
+        <div class="route-fields">
+          <label>常驻地<select id="routeFrom"></select></label>
+          <label>最多显示<select id="routeCount"><option value="3">3 座</option><option value="6" selected>6 座</option><option value="9">9 座</option><option value="12">12 座</option></select></label>
+          <label>方位间隔<select id="routeSpacing"><option value="15">15°</option><option value="30" selected>30°</option><option value="45">45°</option><option value="60">60°</option><option value="90">90°</option></select></label>
+          <label>城市间距<select id="routeKm"><option value="0">全部</option><option value="100">≥ 100 km</option><option value="300" selected>≥ 300 km</option><option value="500">≥ 500 km</option><option value="1000">≥ 1,000 km</option><option value="2000">≥ 2,000 km</option></select></label>
+        </div>
+        <p id="routeNote"></p><div id="routeList"></div>
+        <footer><button id="routeImport">导入记录</button><button id="routeDefaults">恢复默认</button><button id="routeApply">查看地球</button></footer>
+      </dialog>
+      <section class="tools-section">
+        <h2>轨迹工具 <span>TOOLKIT</span></h2>
+        <div class="tool-grid-3">
+          <button class="tool-card-mini" onclick="openTool('dualsync')">
+            <span class="tool-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="8" height="15" rx="2"/><rect x="14" y="6" width="8" height="15" rx="2"/><path d="M5.5 15h1m11 3h1M14 2h4l2 2M4 20l2 2h4"/></svg></span>
+            <strong>双机增量补齐</strong><svg class="go"><use href="#go"/></svg>
+            <span class="tool-desc">对比两台设备的记录，查漏补点，解决轨迹冲突。</span>
+          </button>
+          <button class="tool-card-mini" onclick="openTool('transit')">
+            <span class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H16a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8.5"/></svg></span>
+            <strong>交通轨迹补全</strong><svg class="go"><use href="#go"/></svg>
+            <span class="tool-desc">补录航班与铁路行程，沿道路还原驾车和步行路线。</span>
+          </button>
+          <button class="tool-card-mini" onclick="openTool('csvstudio')">
+            <span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M13 2H5v20h14v-14zM13 2v6h6M9 12h6M9 16h6M12 12v4"/></svg></span>
+            <strong>CSV 剪辑工具箱</strong><svg class="go"><use href="#go"/></svg>
+            <span class="tool-desc">按时间剪辑轨迹，合并多个文件，识别并清理飘点。</span>
+          </button>
+        </div>
+      </section>
+      <footer class="profile-strip">
+        <div id="profileStrip" role="button" tabindex="0" title="编辑个人配置"><div id="profileSummaryChips"></div></div>
+        <button id="homeClearCacheBtn">清除缓存</button>
+      </footer>
+    </main>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="go" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 8 4L20 11Q21.5 12 20 13L8 20Q6 21 6 19Z"/></symbol>
+      <symbol id="rotate" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+    </defs></svg>
+  </div>
+  <button id="basketPill" class="basket-pill" title="查看待合并导出的增量补丁">补丁篮 0</button>
+
+  <div id="basketModal" class="basket-backdrop hidden">
+    <div class="basket-modal" role="dialog" aria-modal="true" aria-labelledby="basketTitle">
+      <div class="basket-head">
+        <span id="basketTitle">🧺 待导出补丁篮</span>
+        <button id="basketCloseBtn" class="basket-btn" style="padding:4px 9px;">✕</button>
+      </div>
+      <div id="basketList" class="basket-list"></div>
+      <div class="basket-foot">
+        <button id="basketClearBtn" class="basket-btn">清空</button>
+        <button id="basketExportBtn" class="basket-btn primary" disabled>一键合并导出全部补丁 CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="basket-backdrop hidden">
+    <div class="basket-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="basket-head">
+        <span id="profileModalTitle">个人配置</span>
+        <button id="profileCloseBtn" aria-label="关闭个人配置" class="basket-btn" style="padding:4px 9px;">✕</button>
+      </div>
+
+      <div class="pf-tabs" role="tablist" aria-label="个人配置分类">
+        <button type="button" role="tab" id="pfTabBasic" aria-controls="pfPageBasic" aria-selected="true" tabindex="0">个人信息</button>
+        <button type="button" role="tab" id="pfTabMaps" aria-controls="pfPageMaps" aria-selected="false" tabindex="-1">地图设置</button>
+        <button type="button" role="tab" id="pfTabAnalysis" aria-controls="pfPageAnalysis" aria-selected="false" tabindex="-1">统计规则</button>
+        <button type="button" role="tab" id="pfTabData" aria-controls="pfPageData" aria-selected="false" tabindex="-1">数据管理</button>
+      </div>
+      <div class="profile-body">
+        <section role="tabpanel" id="pfPageBasic" aria-labelledby="pfTabBasic">
+          <h3>个人信息</h3>
+          <div class="profile-grid">
+            <label class="pf-field">
+              <span>个人署名</span>
+              <input id="pfOwnerName" type="text" maxlength="36" placeholder="例如：我的旅行档案">
+            </label>
+            <div class="pf-field">
+              <span>公历生日（可选）</span>
+              <div class="pf-pair">
+                <select id="pfBirthMonth" aria-label="生日月份"><option value="">未设置</option></select>
+                <select id="pfBirthDay" aria-label="生日日期"><option value="">选择日期</option></select>
+              </div>
+              <small>只保存月日，用于「异乡生日」。2 月 29 日仅在闰年判定。</small>
+            </div>
+          </div>
+          <div class="pf-notes-box">
+            <div class="pf-notes-head">
+              <span>常驻地履历</span>
+            </div>
+            <p class="pf-home-hint">仅列出累计到访超过 30 天的城市，同一天只计一次。按停留时长排序，建议日期可修改。</p>
+            <div class="pf-note-add pf-home-picker">
+              <select id="pfHomeSelect" aria-label="按停留时长选择城市"></select>
+              <button id="pfAddHomeCityBtn" type="button" class="basket-btn">＋ 添加时段</button>
+            </div>
+            <p class="pf-home-hint" id="pfHomeStatus" role="status"></p>
+            <div id="pfHomeCitiesList"></div>
+            <p class="pf-home-hint">起止日均计入，留空表示不限。可重复添加同一城市，也可同时常驻多地。履历空档不判定异乡，未设置履历时沿用自动识别。</p>
+          </div>
+        </section>
+        <section role="tabpanel" id="pfPageMaps" aria-labelledby="pfTabMaps" hidden>
+          <h3>星图外观</h3>
+          <div class="profile-grid">
+            <div class="pf-field">
+              <div class="pf-map-row">
+                <label for="pfDefaultBasemap">星图默认底图</label>
+                <label><input type="checkbox" id="pfMapLabels" checked>地名标注</label>
+              </div>
+              <select id="pfDefaultBasemap">
+                <option value="street">街道</option>
+                <option value="topo">景观</option>
+                <option value="imagery">影像</option>
+                <option value="relief">地形</option>
+              </select>
+              <label><input type="checkbox" id="pfMapBorders" checked>默认显示国界线</label>
+            </div>
+            <label class="pf-field">
+              <span>行政区点亮默认颜色</span>
+              <div class="pf-color-row">
+                <input id="pfAdminColor" type="color" value="#f59e0b">
+                <span id="pfAdminColorText">#f59e0b</span>
+              </div>
+            </label>
+          </div>
+          <h3>街道底图</h3>
+          <div class="profile-grid">
+            <label class="pf-field pf-wide pf-map-key">
+              <span>CARTO API Key</span>
+              <input id="pfCartoKey" type="password" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填写自己的 Key，或粘贴含 key 参数的底图链接">
+              <small>Key 仅存于当前浏览器，不随配置导出。街道开启国界线时向 CARTO 请求当前视野的地图瓦片，未填 Key 则显示本地轮廓。关闭国界线的街道、景观、影像和地形均向 Esri 请求当前视野的地图瓦片，无需此 Key。</small>
+            </label>
+          </div>
+          <div class="pf-note-add pf-map-actions">
+            <button id="pfShowCartoKey" type="button" class="basket-btn" aria-pressed="false">显示 Key</button>
+            <button id="pfClearCartoKey" type="button" class="basket-btn">清除 Key</button>
+            <a href="https://carto.com/basemaps/apikey/" target="_blank" rel="noopener noreferrer">申请 CARTO Key ↗</a>
+          </div>
+          <p class="pf-home-hint" id="pfMapStatus" role="status"></p>
+          <p class="pf-home-hint">填写后点击“保存全部设置”即可应用到已打开的地图。Key 会随底图请求发给 CARTO，请使用适合网页的凭据并按服务方支持的方式限制使用范围。</p>
+        </section>
+        <section role="tabpanel" id="pfPageAnalysis" aria-labelledby="pfTabAnalysis" hidden>
+          <h3>数据起点与统计日期</h3>
+          <div class="profile-grid">
+            <label class="pf-field">
+              <span>照片补录 / 实录分界日</span>
+              <input id="pfPhotoCutoffDate" type="date">
+              <small>星图与总结将此前视为照片补录；留空时不划分实录期。地理图鉴不受此日期限制，仍排除补点及无效时间。</small>
+            </label>
+            <label class="pf-field"><span>停留日志实录起点（可选）</span><input id="pfStayLiveFrom" type="date"><small>留空时按日志统计，不推断实录日期。填入后，此前记录标为待核对，仍计入纯日志成就。</small></label>
+            <label class="pf-field"><span>统一分析开始日</span><input id="pfAnalysisStart" type="date"><small>用于首页、日志与总结；留空时纳入更早的实录停留。地理图鉴始终累计全部有效记录。</small></label>
+            <label class="pf-field"><span>统一分析结束日</span><input id="pfAnalysisEnd" type="date"><small>留空取各来源最晚的有效日期。地理图鉴与人生成就不受此日期限制。</small></label>
+            <label class="pf-field pf-wide">
+              <span>城市停留门槛 · 小时</span>
+              <input id="pfMinStayHours" type="number" min="0.5" max="24" step="0.5">
+              <small>合并日志与 GPS，重叠只计一次。仅无实录日志的当地日期，在两段连续同城 GPS 之间最长推定 36 小时，跨过完整空白日、异地或交通记录时不推定。</small>
+            </label>
+          </div>
+          <section class="pf-notes-box pf-exclusions">
+            <div class="pf-notes-head"><span>停留统计排除项</span><button type="button" id="pfClearExclusions" class="basket-btn">清空选择</button></div>
+            <p class="pf-home-hint">活动类型始终排除，勾选具体地点后可限定起止日，留空不限。用于单地点成就、Rond 晨昏候选和漫游总结的「时间去了哪里」。该页可切回全部记录。路线成就、城市、停留日志和地图均保留。</p>
+            <details open><summary id="pfTypeCount">活动类型</summary><div id="pfTypeList"></div></details>
+            <details open><summary id="pfPlaceCount">常去地点</summary>
+              <input id="pfPlaceQuery" type="search" placeholder="搜索全部地点，默认列出到访最多的 20 处" aria-label="搜索常去地点">
+              <div id="pfPlaceList"></div>
+            </details>
+            <p class="pf-home-hint" id="pfStayInfo" role="status"></p>
+          </section>
+        </section>
+        <section role="tabpanel" id="pfPageData" aria-labelledby="pfTabData" hidden>
+          <h3>个人配置备份</h3>
+          <p class="pf-home-hint">设置保存在当前浏览器。导出为 JSON 备份，可在其他浏览器导入；兼容旧版 user-profile.js。导入或还原会替换当前配置。底图 Key 单独保存在本机，不随备份导出。</p>
+          <div class="pf-note-add">
+            <button id="pfImportBtn" type="button" class="basket-btn">导入配置</button>
+            <button id="pfExportBtn" type="button" class="basket-btn">导出 JSON 备份</button>
+            <button id="pfResetBtn" type="button" class="basket-btn">还原空白默认</button>
+          </div>
+          <p id="pfProfileStatus" class="pf-home-hint" role="status"></p>
+          <div class="pf-notes-box">
+            <div class="pf-notes-head">
+              <span>本地数据缓存</span>
+            </div>
+            <div id="pfCacheInfo" class="pf-cache-rows"></div>
+          </div>
+  
+          <input id="pfImportFileInput" type="file" accept=".json,application/json,.js" style="display:none">
+        </section>
+      </div>
+      <div class="basket-foot pf-foot">
+        <small>切页保留修改，保存时一并应用。</small>
+        <button id="pfSaveBtn" type="button" class="basket-btn primary">保存全部设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-view" id="view-viewer">
+    <button class="back-btn" aria-label="返回首页" title="返回首页" onclick="backHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"/></svg><span>首页</span></button>
+    <iframe id="frame-viewer" title="足迹星图浏览器"></iframe>
+  </div>
+  <div class="tool-view" id="view-dualsync">
+    <button class="back-btn" onclick="backHome()">‹　首页</button>
+    <iframe id="frame-dualsync" title="双机增量补齐"></iframe>
+  </div>
+  <div class="tool-view" id="view-transit">
+    <button class="back-btn" onclick="backHome()">‹　首页</button>
+    <iframe id="frame-transit" title="交通轨迹补全"></iframe>
+  </div>
+  <div class="tool-view" id="view-csvstudio">
+    <button class="back-btn" onclick="backHome()">‹　首页</button>
+    <iframe id="frame-csvstudio" title="CSV 剪辑工具箱"></iframe>
+  </div>
+
+  <script defer src="data/globe-ne-atlas.js"></script>
+  <script defer src="data/cn-cities-poly.js"></script>
+  <script defer src="js/china-boundaries.js"></script>
+  <script defer src="data/world-cities.js"></script>
+  <script defer src="js/geo.js"></script>
+  <script defer src="js/stay-log.js"></script>
+  <script defer src="js/profile-homes.js"></script>
+  <script defer src="js/profile-stays.js"></script>
+  <script defer src="js/atlas-routes.js"></script>
+  <script defer src="js/atlas-sky.js"></script>
+  <script defer src="js/atlas.js"></script>
+  <script defer src="js/atlas-controls.js"></script>
+  <script src="js/arcgis-topo.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/import-diagnostics.js"></script>
+  <script src="js/user-profile.js"></script>
+  <script src="js/local-cache.js"></script>
+  <script src="js/studio-bus.js"></script>
+  <script>
+    const TOOL_PAGES = {
+      viewer: 'tools/viewer.html',
+      dualsync: 'tools/dual-sync.html',
+      transit: 'tools/transit.html',
+      csvstudio: 'tools/csv-studio.html'
+    };
+
+    function openTool(key, intent) {
+      if (!TOOL_PAGES[key]) return;
+      document.getElementById('home').style.display = 'none';
+      document.body.classList.add('in-tool');
+      document.body.dataset.activeTool = key;
+      document.querySelectorAll('.tool-view').forEach((v) => v.classList.remove('active'));
+      const view = document.getElementById('view-' + key);
+      const frame = document.getElementById('frame-' + key);
+      if (!view || !frame) return;
+      view.classList.add('active');
+      if (!frame.getAttribute('src')) {
+        const query = intent?.memory ? '?memory='+encodeURIComponent(intent.memory) : intent === 'story' ? '?story' : intent === 'geography' ? '?geography' : '';
+        frame.setAttribute('src', TOOL_PAGES[key] + query);
+      } else if (key === 'viewer') {
+        frame.contentWindow.postMessage({ type: 'atlas-view', story: intent === 'story', geography:intent==='geography', memory:intent?.memory }, '*');
+      }
+    }
+
+    function backHome() {
+      document.querySelectorAll('.tool-view').forEach((v) => v.classList.remove('active'));
+      document.body.classList.remove('in-tool');
+      delete document.body.dataset.activeTool;
+      document.getElementById('home').style.display = 'block';
+      document.getElementById('frame-viewer').contentWindow.postMessage({ type: 'atlas-hide' }, '*');
+      renderProfileStrip();
+    }
+
+    const hostBus = FP.Bus.initHost(openTool);
+
+    function renderBasketUI() {
+      const summary = hostBus.getBasketSummary();
+      const label = summary.totalPoints > 0
+        ? `补丁篮 · ${summary.totalPoints.toLocaleString()} 点`
+        : '补丁篮 0';
+      const pill = document.getElementById('basketPill');
+      pill.classList.toggle('has-items', summary.totalPoints > 0);
+      pill.textContent = label;
+
+      const homeBtn = document.getElementById('homeBasketBtn');
+      if (homeBtn) {
+        homeBtn.classList.toggle('has-items', summary.totalPoints > 0);
+        document.getElementById('basketCount').textContent = summary.totalPoints.toLocaleString();
+      }
+
+      const listEl = document.getElementById('basketList');
+      const expBtn = document.getElementById('basketExportBtn');
+      expBtn.disabled = summary.totalPoints === 0;
+      expBtn.textContent = summary.totalPoints > 0
+        ? `一键合并导出 · ${summary.totalPoints.toLocaleString()} 点`
+        : '一键合并导出全部补丁 CSV';
+
+      listEl.innerHTML = '';
+      if (!summary.items.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:24px;font-size:13px;">补丁篮暂无新增片段；可在「双机增量补齐」或「交通轨迹补全」中点击「＋ 加入补丁篮」。</div>';
+        return;
+      }
+
+      summary.items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'basket-row';
+        row.innerHTML =
+          `<div>` +
+          `<div class="basket-row-title"></div>` +
+          `<div class="basket-row-sub">${item.pointCount.toLocaleString()} 个新增点</div>` +
+          `</div>` +
+          `<button class="basket-btn" style="padding:4px 9px;color:#dc2626;" data-del="${item.id}">移除</button>`;
+        row.querySelector('.basket-row-title').textContent = item.source + ' · ' + item.label;
+        row.querySelector('[data-del]').onclick = () => hostBus.removePatch(item.id);
+        listEl.appendChild(row);
+      });
+    }
+
+    function openBasketModal() {
+      renderBasketUI();
+      document.getElementById('basketModal').classList.remove('hidden');
+    }
+
+    hostBus.subscribe((topic) => {
+      if (topic === 'basket-updated') renderBasketUI();
+    });
+
+    document.getElementById('basketPill').onclick = openBasketModal;
+    document.getElementById('homeBasketBtn').onclick = openBasketModal;
+    document.getElementById('basketCloseBtn').onclick = () => {
+      document.getElementById('basketModal').classList.add('hidden');
+    };
+    document.getElementById('basketModal').onclick = (e) => {
+      if (e.target === document.getElementById('basketModal')) {
+        document.getElementById('basketModal').classList.add('hidden');
+      }
+    };
+    document.getElementById('basketClearBtn').onclick = () => {
+      hostBus.clearBasket();
+    };
+    document.getElementById('basketExportBtn').onclick = async () => {
+      const res = await hostBus.exportBasket();
+      if (res) {
+        document.getElementById('basketModal').classList.add('hidden');
+      }
+    };
+
+    // ---- Personal Lightweight Profile UI ----
+
+
+    async function renderProfileStrip() {
+      window.dispatchEvent(new Event('atlas-cache-change'));
+      const p = FP.Profile.load();
+      const wrap = document.getElementById('profileSummaryChips');
+      if (!wrap) return;
+      const sum = FP.LocalCache && await FP.LocalCache.getSummary();
+      const chips = [
+        { text: sum && sum.main ? '本地缓存 · ' + sum.main.name : '本地处理', isCache: true },
+        { text: '停留门槛 ≥ ' + p.minStayHours + ' 小时' },
+      ];
+      const activeHomes=[...new Set(FP.Homes.at(p.homePeriods,FP.Homes.today()).map(h=>h.name))];
+      if(activeHomes.length)chips.push({text:'当前常驻 · '+activeHomes.join('、')});
+      if (p.ownerName) chips.push({text: p.ownerName});
+      if (p.photoCutoffDate) chips.push({ text: '足迹分界日 ' + p.photoCutoffDate });
+      if (sum?.trainlog) chips.push({ text: '交通台账 ' + sum.trainlog.tripCount + ' 条' });
+      wrap.replaceChildren();
+      chips.forEach((c) => {
+        const sp = document.createElement('span');
+        sp.className = 'profile-chip' + (c.isCache ? ' is-cache' : '');
+        sp.appendChild(document.createTextNode(c.text));
+        wrap.appendChild(sp);
+      });
+    }
+
+    async function renderCacheInfo() {
+      const wrap = document.getElementById('pfCacheInfo');
+      if (!wrap || !FP.LocalCache) return;
+      const sum = await FP.LocalCache.getSummary();
+      const fmtMb = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+      wrap.innerHTML = '';
+
+      const items = [
+        {
+          key: 'main',
+          title: '主足迹 CSV',
+          desc: sum.main ? `${sum.main.name} · ${fmtMb(sum.main.totalBytes)}` : '未缓存 · 首次导入星图后自动记住',
+          has: Boolean(sum.main)
+        },
+        {
+          key: 'trainlog',
+          title: '交通台账',
+          desc: sum.trainlog ? `${sum.trainlog.name} · ${sum.trainlog.tripCount} 条 · ${fmtMb(sum.trainlog.totalBytes)}` : '未缓存 · 导入一次后自动记住',
+          has: Boolean(sum.trainlog)
+        }, {
+          key: 'stays', title: '停留日志', has: Boolean(sum.stays),
+          desc: sum.stays ? sum.stays.count + ' 条 · 仅缓存分析字段' : '未缓存 · 在足迹星图中导入'
+        }
+      ];
+
+      items.forEach((it) => {
+        const row = document.createElement('div');
+        row.className = 'pf-note-item';
+        row.innerHTML =
+          `<div class="pf-note-copy"><span class="pf-note-date">${it.title}</span><span class="pf-cache-desc"></span></div>` +
+          (it.has ? `<button type="button" class="pf-note-del" data-clear-cache="${it.key}">清除缓存</button>` : '');
+        row.querySelector('.pf-cache-desc').textContent = it.desc;
+        const btn = row.querySelector('[data-clear-cache]');
+        if (btn) {
+          btn.onclick = async () => {
+            if (it.key === 'main' && !confirm('清除主轨迹缓存、天气缓存和手动确认的晨昏标记？原始文件和交通台账会保留。')) return;
+            const cleared = it.key === 'main'
+              ? await FP.LocalCache.clearMain()
+              : it.key === 'stays' ? await FP.LocalCache.clearStays() : await FP.LocalCache.clearTrainlog();
+            if (!cleared) return alert('清除缓存失败，请检查浏览器存储设置。');
+            hostBus.notifyCacheCleared({ main: it.key === 'main', trainlog: it.key === 'trainlog', stays: it.key === 'stays' });
+            await renderCacheInfo();
+            await renderProfileStrip();
+          };
+        }
+        wrap.appendChild(row);
+      });
+    }
+
+    const birthMonth = document.getElementById('pfBirthMonth');
+    const birthDay = document.getElementById('pfBirthDay');
+    for (let i = 1; i <= 12; i++) birthMonth.add(new Option(i + ' 月', String(i).padStart(2, '0')));
+    function fillBirthDays(selected) {
+      const month = Number(birthMonth.value);
+      const days = month ? new Date(Date.UTC(2000, month, 0)).getUTCDate() : 0;
+      birthDay.disabled = !month;
+      birthDay.required = !!month;
+      birthDay.length = 1;
+      for (let i = 1; i <= days; i++) birthDay.add(new Option(i + ' 日', String(i).padStart(2, '0')));
+      birthDay.value = Number(selected) <= days ? selected : '';
+    }
+    birthMonth.onchange = () => fillBirthDays(birthDay.value);
+    const cartoKeyInput = document.getElementById('pfCartoKey');
+    const mapStatus = document.getElementById('pfMapStatus');
+    const showCartoKey = document.getElementById('pfShowCartoKey');
+    function fillMapSettings() {
+      cartoKeyInput.value = FP.MapSettings.key;
+      cartoKeyInput.type = 'password';
+      showCartoKey.textContent = '显示 Key';
+      showCartoKey.setAttribute('aria-pressed', 'false');
+      mapStatus.textContent = FP.MapSettings.key ? '已配置街道底图 Key。' : '尚未配置街道底图 Key，仍可使用本地轮廓和轨迹分析。';
+    }
+    showCartoKey.onclick = () => {
+      const show = cartoKeyInput.type === 'password';
+      cartoKeyInput.type = show ? 'text' : 'password';
+      showCartoKey.textContent = show ? '隐藏 Key' : '显示 Key';
+      showCartoKey.setAttribute('aria-pressed', String(show));
+    };
+    document.getElementById('pfClearCartoKey').onclick = () => {
+      try {
+        FP.MapSettings.save('');
+        fillMapSettings();
+        mapStatus.textContent = '已清除 CARTO Key。街道开启国界线时显示本地轮廓，关闭时仍向 Esri 请求当前视野的地图瓦片。';
+      } catch (error) { mapStatus.textContent = error.message; }
+    };
+    cartoKeyInput.oninput = () => { mapStatus.textContent = '点击“保存全部设置”应用修改。'; };
+
+    function fillProfileForm(p) {
+      const [month, day = ''] = (p.birthday || '').split('-');
+      birthMonth.value = month;
+      fillBirthDays(day);
+      FP.ProfileStays.fill(p);
+      document.getElementById('pfStayLiveFrom').value = p.stayLiveFrom || '';
+      document.getElementById('pfAnalysisStart').value = p.analysisStart || '';
+      document.getElementById('pfAnalysisEnd').value = p.analysisEnd || '';
+      document.getElementById('pfPhotoCutoffDate').value = p.photoCutoffDate || '';
+      document.getElementById('pfMinStayHours').value = p.minStayHours;
+      const basemap = p.defaultBasemap || 'dark_all';
+      document.getElementById('pfDefaultBasemap').value = /^(light|dark)_/.test(basemap) ? 'street' : basemap.replace(/_nolabels$/, '');
+      document.getElementById('pfMapLabels').checked = !basemap.endsWith('_nolabels');
+      document.getElementById('pfMapBorders').checked = p.showBorders !== false;
+      const boundarySelect = document.getElementById('pfChinaBoundaries');
+      if (boundarySelect) {
+        boundarySelect.value = p.chinaBoundarySource;
+        document.getElementById('pfChinaBoundaryHint').textContent = '当前：'+(FP.ChinaBoundaries?.label||'原数据')+'。用于漫游总结与省市县成就；切换后刷新页面生效。';
+      }
+      document.getElementById('pfAdminColor').value = p.adminHighlightColor || '#f59e0b';
+      document.getElementById('pfAdminColorText').textContent = (p.adminHighlightColor || '#f59e0b').toUpperCase();
+      document.getElementById('pfOwnerName').value = p.ownerName || '';
+      FP.ProfileHomes.fill(p);
+    }
+
+    function readProfileForm() {
+      const boundarySelect = document.getElementById('pfChinaBoundaries');
+      return {
+        ...FP.ProfileStays.read(),
+        stayLiveFrom: document.getElementById('pfStayLiveFrom').value,
+        analysisStart: document.getElementById('pfAnalysisStart').value,
+        analysisEnd: document.getElementById('pfAnalysisEnd').value,
+        photoCutoffDate: document.getElementById('pfPhotoCutoffDate').value || '',
+        minStayHours: Number(document.getElementById('pfMinStayHours').value) || 1,
+        defaultBasemap: FP.CONFIG.resolveBasemapId(document.getElementById('pfDefaultBasemap').value, document.getElementById('pfMapLabels').checked),
+        showBorders: document.getElementById('pfMapBorders').checked,
+        ...(boundarySelect ? {chinaBoundarySource: boundarySelect.value} : {}),
+        adminHighlightColor: document.getElementById('pfAdminColor').value || '#f59e0b',
+        ownerName: document.getElementById('pfOwnerName').value || '',
+        birthday: birthMonth.value ? birthMonth.value + '-' + birthDay.value : '',
+        homePeriods: FP.ProfileHomes.read()
+      };
+    }
+
+    const profileDialog=document.getElementById('profileModal');
+    const profileTabs=[...profileDialog.querySelectorAll('[role="tab"]')];
+    const profileBody=profileDialog.querySelector('.profile-body');
+    function selectProfileTab(tab){
+      for(const item of profileTabs){
+        const active=item===tab;
+        item.setAttribute('aria-selected',String(active));
+        item.tabIndex=active?0:-1;
+        document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
+      }
+      profileBody.scrollTop=0;
+      tab.focus({preventScroll:true});
+    }
+    profileTabs.forEach((tab,i)=>{
+      tab.onclick=()=>selectProfileTab(tab);
+      tab.onkeydown=event=>{
+        const n=profileTabs.length;
+        const index={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[event.key];
+        if(index===undefined)return;
+        event.preventDefault();selectProfileTab(profileTabs[index]);
+      };
+    });
+    // Reveal the field before native validation attempts to focus it.
+    profileDialog.addEventListener('invalid',event=>{
+      const panel=event.target.closest('[role="tabpanel"]');
+      if(panel?.hidden)selectProfileTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+      const details=event.target.closest('details');if(details)details.open=true;
+    },true);
+    function saveProfilePages(){
+      const end=document.getElementById('pfAnalysisEnd');
+      end.min=document.getElementById('pfAnalysisStart').value;
+      for(const field of profileBody.querySelectorAll('.pf-field input,.pf-field select')){
+        if(!field.reportValidity())return null;
+      }
+      if(!FP.ProfileHomes.validate())return null;
+      try { FP.MapSettings.save(cartoKeyInput.value); }
+      catch (error) {
+        selectProfileTab(document.getElementById('pfTabMaps'));
+        mapStatus.textContent = error.message;
+        cartoKeyInput.focus();
+        return null;
+      }
+      const saved=FP.Profile.save(readProfileForm());
+      renderProfileStrip();hostBus.notifyProfileUpdated(saved);
+      return saved;
+    }
+    function openProfileModal() {
+      fillProfileForm(FP.Profile.load());
+      fillMapSettings();
+      renderCacheInfo();
+      document.getElementById('pfProfileStatus').textContent='';
+      profileDialog.classList.remove('hidden');
+      selectProfileTab(profileTabs[0]);
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    document.getElementById('profileBtn').onclick = openProfileModal;
+    document.getElementById('profileStrip').onclick = openProfileModal;
+    document.getElementById('profileStrip').onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProfileModal();
+      }
+    };
+    document.getElementById('profileCloseBtn').onclick = closeProfileModal;
+    document.getElementById('profileModal').onclick = (e) => {
+      if (e.target === document.getElementById('profileModal')) closeProfileModal();
+    };
+    document.getElementById('pfAdminColor').oninput = (e) => {
+      document.getElementById('pfAdminColorText').textContent = e.target.value.toUpperCase();
+    };
+    document.getElementById('pfSaveBtn').onclick = () => {
+      if(saveProfilePages())closeProfileModal();
+    };
+    document.getElementById('pfExportBtn').onclick = async () => {
+      const saved=saveProfilePages();if(!saved)return;
+      const status=document.getElementById('pfProfileStatus');
+      try {
+        await FP.Profile.exportToLocalFile(saved);
+        status.textContent='已下载 user-profile.json，包含当前保存的个人配置。请将备份保存在项目目录外。';
+      } catch (error) {status.textContent='导出失败：'+error.message;}
+    };
+    document.getElementById('pfResetBtn').onclick = () => {
+      const next = FP.Profile.resetToDefaults();
+      fillProfileForm(next);
+      renderProfileStrip();
+      hostBus.notifyProfileUpdated(next);
+      document.getElementById('pfProfileStatus').textContent='已还原空白个人配置，工具偏好恢复默认。地图 Key 和数据缓存保留。';
+    };
+    document.getElementById('pfImportBtn').onclick = () => {
+      document.getElementById('pfImportFileInput').click();
+    };
+    document.getElementById('pfImportFileInput').onchange = async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        if(f.size>65536)throw new Error('配置文件超出 64 KB，请选择个人配置备份。');
+        const text = await f.text();
+        const next = FP.Profile.importFromText(text);
+        fillProfileForm(next);
+        renderProfileStrip();
+        hostBus.notifyProfileUpdated(next);
+        document.getElementById('pfProfileStatus').textContent='已导入 '+f.name+'，当前个人配置已替换并保存在本机。';
+      } catch (err) {
+        document.getElementById('pfProfileStatus').textContent='导入失败：'+(err.message||err);
+      } finally {
+        e.target.value = '';
+      }
+    };
+
+    document.getElementById('homeClearCacheBtn').onclick = async () => {
+      if (!FP.LocalCache) return;
+      const btn = document.getElementById('homeClearCacheBtn');
+      if (!confirm('清除本机的足迹缓存、天气、晨昏标记、停留日志和交通台账？原始文件和个人配置会保留。')) return;
+      if (!await FP.LocalCache.clearAll()) return alert('清除缓存失败，请检查浏览器存储设置。');
+      hostBus.notifyCacheCleared({ main: true, trainlog: true, stays: true });
+      await renderProfileStrip();
+      if (!document.getElementById('profileModal').classList.contains('hidden')) {
+        await renderCacheInfo();
+      }
+      if (btn) {
+        btn.textContent = '✓ 已清缓存';
+        setTimeout(() => { btn.textContent = '清除缓存'; }, 1800);
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelector('.basket-backdrop:not(.hidden) .basket-head button')?.click();
+    });
+    renderBasketUI();
+    renderProfileStrip();
+  </script>
+</body>
+</html>

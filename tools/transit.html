@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交通轨迹补全 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/workspace-shell.css">
+</head>
+<body>
+  <header class="ws-topbar">
+    <span class="ws-title">交通轨迹补全</span>
+    <nav class="ws-tabs" role="tablist">
+      <button class="ws-tab active" data-tab="batch">智能批量补全</button>
+      <button class="ws-tab" data-tab="aircraft">航班航迹</button>
+      <button class="ws-tab" data-tab="gpx">铁路 / 公路</button>
+      <button class="ws-tab" data-tab="anchor">步行 / 骑行 / 驾车</button>
+    </nav>
+    <button class="ws-theme" data-theme-toggle></button>
+  </header>
+
+  <main class="ws-stage">
+    <iframe id="tab-batch" class="ws-frame active" src="transit-batch.html" title="智能批量补全"></iframe>
+    <iframe id="tab-aircraft" class="ws-frame" data-src="aircraft.html" title="航班航迹"></iframe>
+    <iframe id="tab-gpx" class="ws-frame" data-src="gpx.html" title="铁路/公路"></iframe>
+    <iframe id="tab-anchor" class="ws-frame" data-src="anchor.html" title="步行/骑行/驾车"></iframe>
+  </main>
+
+  <script src="../js/studio-bus.js"></script>
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.ws-tab'));
+      const frames = {
+        batch: document.getElementById('tab-batch'),
+        aircraft: document.getElementById('tab-aircraft'),
+        gpx: document.getElementById('tab-gpx'),
+        anchor: document.getElementById('tab-anchor')
+      };
+
+      function openSubTab(key) {
+        if (!frames[key]) return;
+        tabs.forEach((b) => {
+          const active = b.dataset.tab === key;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active);
+          b.tabIndex = active ? 0 : -1;
+          if (active) b.scrollIntoView({block:'nearest',inline:'nearest'});
+        });
+        Object.keys(frames).forEach((k) => {
+          const fr = frames[k];
+          const isTarget = k === key;
+          fr.classList.toggle('active', isTarget);
+          if (isTarget && !fr.getAttribute('src') && fr.dataset.src) {
+            fr.setAttribute('src', fr.dataset.src);
+          }
+        });
+      }
+
+      tabs.forEach((btn, i) => {
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-controls', frames[btn.dataset.tab].id);
+        btn.onkeydown = e => {
+          const delta = {ArrowRight:1,ArrowLeft:-1}[e.key];
+          if (!delta) return;
+          e.preventDefault();
+          const next = tabs[(i+delta+tabs.length)%tabs.length];
+          openSubTab(next.dataset.tab);
+          next.focus();
+        };
+        btn.onclick = () => openSubTab(btn.dataset.tab);
+      });
+
+      openSubTab(tabs[0].dataset.tab);
+
+      FP.Bus.subscribe((topic, payload) => {
+        if (topic === 'jump-to-transit' && payload && payload.mode) {
+          openSubTab(payload.mode);
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const pending = await FP.Bus.peekPendingTransit();
+        if (pending && pending.mode) {
+          openSubTab(pending.mode);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

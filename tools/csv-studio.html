@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV 剪辑工具箱 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/workspace-shell.css">
+</head>
+<body>
+  <header class="ws-topbar">
+    <span class="ws-title">CSV 剪辑工具箱</span>
+    <nav class="ws-tabs" role="tablist">
+      <button class="ws-tab active" data-tab="cutter">截取 / 剔除</button>
+      <button class="ws-tab" data-tab="merge">多段合并</button>
+      <button class="ws-tab" data-tab="cleaner">飘点体检清洗</button>
+    </nav>
+    <button class="ws-theme" data-theme-toggle></button>
+  </header>
+
+  <main class="ws-stage">
+    <iframe id="tab-cutter" class="ws-frame active" src="cutter.html" title="截取/剔除"></iframe>
+    <iframe id="tab-merge" class="ws-frame" data-src="merge.html" title="多段合并"></iframe>
+    <iframe id="tab-cleaner" class="ws-frame" data-src="cleaner.html" title="飘点体检清洗"></iframe>
+  </main>
+
+  <script src="../js/studio-bus.js"></script>
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.ws-tab'));
+      const frames = {
+        cutter: document.getElementById('tab-cutter'),
+        merge: document.getElementById('tab-merge'),
+        cleaner: document.getElementById('tab-cleaner')
+      };
+
+      function openSubTab(key) {
+        if (!frames[key]) return;
+        tabs.forEach((b) => {
+          const active = b.dataset.tab === key;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active);
+          b.tabIndex = active ? 0 : -1;
+          if (active) b.scrollIntoView({block:'nearest',inline:'nearest'});
+        });
+        Object.keys(frames).forEach((k) => {
+          const fr = frames[k];
+          const isTarget = k === key;
+          fr.classList.toggle('active', isTarget);
+          if (isTarget && !fr.getAttribute('src') && fr.dataset.src) {
+            fr.setAttribute('src', fr.dataset.src);
+          }
+        });
+      }
+
+      tabs.forEach((btn, i) => {
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-controls', frames[btn.dataset.tab].id);
+        btn.onkeydown = e => {
+          const delta = {ArrowRight:1,ArrowLeft:-1}[e.key];
+          if (!delta) return;
+          e.preventDefault();
+          const next = tabs[(i+delta+tabs.length)%tabs.length];
+          openSubTab(next.dataset.tab);
+          next.focus();
+        };
+        btn.onclick = () => openSubTab(btn.dataset.tab);
+      });
+
+      openSubTab(tabs[0].dataset.tab);
+
+      FP.Bus.subscribe((topic, payload) => {
+        if (topic === 'jump-to-cleaner') {
+          openSubTab('cleaner');
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const pending = await FP.Bus.peekPendingCleaner();
+        if (pending) {
+          openSubTab('cleaner');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

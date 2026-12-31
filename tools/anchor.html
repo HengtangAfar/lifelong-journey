@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>步行 / 骑行 / 驾车补全 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>步行 / 骑行 / 驾车补全</h1>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-title">① 导入参考主数据 CSV</div>
+        <div id="drop-zone" class="drop">
+          <span id="drop-text">点击或拖入 CSV</span>
+          <input type="file" id="file-input" accept=".csv" style="display:none">
+        </div>
+        <button id="useSharedMainBtn" class="btn btn-secondary hidden" style="margin-top:6px;">复用已加载主数据</button>
+      </div>
+
+      <div id="control-panel" class="hidden">
+        <div class="section">
+          <div class="section-title">
+            <span>② 起终点与路径引导</span>
+          </div>
+          <div class="mode-buttons">
+            <button class="mode-btn" id="mode-start">选起点</button>
+            <button class="mode-btn" id="mode-end">选终点</button>
+          </div>
+          <div class="stats" style="margin-top:0;margin-bottom:10px;">
+            起点：<b id="val-start-t">—</b><br>
+            终点：<b id="val-end-t">—</b>　|　跨度：<b id="val-duration">—</b>
+          </div>
+
+          <div class="seg-switch" id="guideModeSwitch">
+            <button type="button" class="seg-option active" data-guide-mode="manual" id="tab-guide-manual">🟠 手动引导点</button>
+            <button type="button" class="seg-option" data-guide-mode="gpx" id="tab-guide-gpx">GPX 路径引导</button>
+          </div>
+
+          <div id="manual-guide-pane">
+            <div class="mode-buttons">
+              <button class="mode-btn" id="mode-guide">🟠 加引导</button>
+              <button class="btn btn-secondary btn-sm" id="undo-guide" disabled>↩ 撤销</button>
+              <button class="btn btn-secondary btn-sm" id="clear-guides">清空引导</button>
+            </div>
+            <div id="status-msg" class="hint" style="margin-bottom:7px;"></div>
+            <div id="guide-list" class="scroll-list" style="margin-top:6px;">
+              <div class="list-item"><span class="hint">暂无引导点</span></div>
+            </div>
+          </div>
+
+          <div id="gpx-guide-pane" class="hidden">
+            <div id="gpx-drop-zone" class="drop" style="padding:12px 10px;">
+              <span id="gpx-drop-text">点击或拖入 GPX / KML / GeoJSON 引导路径</span>
+              <input type="file" id="gpx-file-input" accept=".gpx,.kml,.geojson,.json" style="display:none">
+            </div>
+            <div id="gpx-guide-controls" class="hidden" style="margin-top:8px;">
+              <div id="gpx-guide-info" class="stats" style="margin-top:0;"></div>
+              <label class="check">
+                <input type="checkbox" id="gpx-auto-clip" checked>
+                <span>按起终点自动裁剪 GPX 路段</span>
+              </label>
+              <div class="row" style="margin-top:4px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-gpx-reverse" style="flex:1">⇄ 反转方向</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-gpx-to-guides" style="flex:1.4">转为手动引导点</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-gpx-clear" style="flex:0.7">✕ 清除</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">③ 密度与生成参数</div>
+          <div class="row" style="margin-bottom:8px;">
+            <div>
+              <label class="hint">交通方式预设</label>
+              <select id="transportPreset" class="select">
+                <option value="walk" selected>步行 · 约 5 km/h</option>
+                <option value="bike">🚲 骑行 · 约 18 km/h</option>
+                <option value="drive">驾车 · 约 55 km/h</option>
+                <option value="custom">自定义</option>
+              </select>
+            </div>
+            <div>
+              <label class="hint">速度曲线</label>
+              <select id="speed-profile" class="select">
+                <option value="eased" selected>起止缓入缓出</option>
+                <option value="uniform">全程匀速</option>
+                <option value="gpx_pace" id="opt-gpx-pace" disabled>按 GPX 原始节奏 · 导入含时间 GPX 可用</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-bottom:6px;">
+            <div>
+              <label class="hint">增补密度</label>
+              <select id="density-mode" class="select">
+                <option value="auto" selected>匹配邻近密度</option>
+                <option value="manual">手动秒/点</option>
+              </select>
+            </div>
+            <div>
+              <label class="hint">频率 · 秒/点</label>
+              <input type="number" id="interval-sec" class="input" value="3" step="0.1" min="1" max="60" disabled>
+            </div>
+          </div>
+          <div id="density-info" class="stats" style="margin-top:6px;">请先选择起终点以分析邻近轨迹密度</div>
+
+          <div id="manual-path-opts">
+            <label class="check" style="margin-top:8px;">
+              <input type="checkbox" id="useRoadSnap">
+              <span>🛣️ 沿街道自动贴路 · OSRM 联网可用</span>
+            </label>
+            <div class="row" style="margin-top:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-all-sharp" style="flex:1">📐 全部设为拐点</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-all-smooth" style="flex:1">〰️ 全部设为圆滑</button>
+            </div>
+            <div id="roadSnapHint" class="hint" style="margin-top:2px;"></div>
+          </div>
+          <button class="btn btn-primary" id="btn-generate">生成补全预览</button>
+          <div id="gen-stats" class="stats hidden"></div>
+          <div id="trim-bar" class="trim-bar hidden">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-del-single">点删补点</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-del-box">⬚ 框选删补点</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-del-undo" disabled>↩ 撤销</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">④ 导出 CSV</div>
+          <label class="radio"><input type="radio" name="anchor-export" value="new" checked><span>仅导出新增补点</span></label>
+          <label class="radio"><input type="radio" name="anchor-export" value="replace_merge"><span>替换起止区间并合并原数据</span></label>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-primary" id="addToBasketBtn" disabled>＋ 加入补丁篮</button>
+            <button class="btn btn-success" id="btn-download" disabled>导出 CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../js/anchor-ui.js"></script>
+</body>
+</html>

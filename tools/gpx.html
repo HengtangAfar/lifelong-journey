@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>铁路 / 公路补全 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>铁路 / 公路补全</h1>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-title">① 导入数据源</div>
+        <div id="dz-gpx" class="drop" style="margin-bottom:8px;">点击或拖入 GPX / KML / GeoJSON 轨迹</div>
+        <input type="file" id="file-gpx" accept=".gpx,.kml,.geojson,.json" style="display:none">
+        <div id="dz-csv" class="drop">点击或拖入参考主数据 CSV · 可选校准</div>
+        <input type="file" id="file-csv" accept=".csv" style="display:none">
+        <button id="useSharedMainBtn" class="btn btn-secondary hidden" style="margin-top:6px;">复用已加载主数据</button>
+      </div>
+
+      <div id="params-section" class="section" style="display:none;">
+        <div class="section-title">② 时间与校准参数</div>
+        <div style="margin-bottom:8px;">
+          <label class="hint">起点时间 <span id="msg-start"></span></label>
+          <input type="datetime-local" step="1" id="time-start" class="input">
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="hint">终点时间 <span id="msg-end"></span></label>
+          <input type="datetime-local" step="1" id="time-end" class="input">
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="toggle-smooth">
+          <span>贝塞尔平滑</span>
+        </label>
+
+        <div class="row" style="margin-top:6px;">
+          <div>
+            <label class="hint">采样频率 · 秒/点 <span id="msg-interval" style="color:#0284c7;font-weight:600;"></span></label>
+            <input type="number" id="interval-sec" class="input" value="5" min="1">
+          </div>
+          <div>
+            <label class="hint">吸附阈值 · 米</label>
+            <input type="number" id="dist-thresh" class="input" value="1500" min="50">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <div>
+            <label class="hint">侧向容差 · 米</label>
+            <input type="number" id="lateral-tol-m" class="input" value="200" min="0" step="10">
+          </div>
+          <div>
+            <label class="hint">同向夹角 · 度</label>
+            <input type="number" id="angle-tol-deg" class="input" value="35" min="5" max="90" step="5">
+          </div>
+          <div>
+            <label class="hint">缺口判定 · 秒</label>
+            <input type="number" id="min-gap-sec" class="input" value="15" min="5" step="5">
+          </div>
+        </div>
+
+        <label class="check" style="margin-top:8px;">
+          <input type="checkbox" id="toggle-skip-covered" checked>
+          <span>跳过已有实录路段</span>
+        </label>
+
+        <button class="btn btn-primary" id="btn-generate" style="margin-top:10px;">生成并预览</button>
+        <div id="gen-stats" class="stats hidden"></div>
+
+        <div id="trim-bar" class="trim-bar hidden">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-del-single">点删补点</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-del-box">⬚ 框选删补点</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-del-undo" disabled>↩ 撤销</button>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-title">
+            <span>高程与速度</span>
+            <span class="hint" style="margin:0">蓝线海拔 m · 紫线速度 km/h</span>
+          </div>
+          <canvas id="chart" class="chart"></canvas>
+        </div>
+
+        <div id="export-mode-box" class="hidden" style="margin-top:8px;">
+          <label class="radio"><input type="radio" name="gpx-export" value="new" checked><span>仅导出新增补点</span></label>
+          <label class="radio"><input type="radio" name="gpx-export" value="all"><span>合并原 CSV 与新增导出</span></label>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          <button class="btn btn-primary" id="addToBasketBtn" disabled>＋ 加入补丁篮</button>
+          <button class="btn btn-success" id="btn-download" disabled>导出 CSV</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#007aff"></span>参考骨架</span>
+        <span class="legend-item"><span class="dot" style="background:#ef4444"></span>已有实录</span>
+        <span class="legend-item"><span class="dot" style="background:#16a34a"></span>新增补点</span>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../js/gpx-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="mark-title-white">
+  <title id="mark-title-white">浮生图志 · 星盘山河（纯白版）</title>
+  <defs>
+    <clipPath id="lj-clip-w">
+      <circle cx="48" cy="48" r="42"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#lj-clip-w)">
+    <ellipse cx="48" cy="48" rx="22" ry="42" fill="none" stroke="#fff" stroke-width="1.1" stroke-opacity=".25"/>
+    <path d="M36 69 L58 46 Q61 43 64 46 L89 72 L89 94 L34 94 Z" fill="#fff" fill-opacity=".28"/>
+    <path d="M5 72 L30 43 Q33.5 39 37 43 L60 69 L72 79 L72 95 L5 95 Z" fill="#fff" fill-opacity=".5"/>
+    <path d="M23 69 C32 55 47 42 65.5 28.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="23" cy="69" r="3.2" fill="#fff"/>
+    <path d="M65.5 19 Q67 27 75 28.5 Q67 30 65.5 38 Q64 30 56 28.5 Q64 27 65.5 19 Z" fill="#fff"/>
+  </g>
+  <circle cx="48" cy="48" r="44" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M48 4.5 V9.5 M48 86.5 V91.5 M4.5 48 H9.5 M86.5 48 H91.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

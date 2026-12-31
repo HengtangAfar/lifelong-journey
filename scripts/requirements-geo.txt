@@ -1,0 +1,6 @@
+# Optional. Needed only for the four environment layers.
+numpy>=1.23
+rasterio>=1.3
+pyshp>=2.3,<3
+shapely>=2
+Pillow>=9.1

@@ -1,0 +1,161 @@
+{
+  "format": "lifelong-journey-data-distribution-v1",
+  "reviewedOn": "2026-12-31",
+  "note": "项目原创源码采用根目录 MIT。第三方数据各自保留原许可，声明见 NOTICE.md。withhold 是待核数据的打包决策，不表示禁止使用；非商业发布也应满足上游实际分发条件。",
+  "files": {
+    "data/airport-places.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "原中文机场表的来源说明待补。使用者可在本机通过 OurAirports 另建机场表。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "bc44a9a8f84c5b1674cba71cc7310d1398c701db68f2201e56ae217aff1e5ecf"
+    },
+    "data/cn-cities-poly.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "DataV/高德边界，未取得允许 GitHub 再分发的明确授权。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "4fd66023a5a14e7a684f88f41e9e2402d3c5341b27211d427b1d2116b2908337"
+    },
+    "data/cn-counties.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "DataV/高德边界，未取得允许 GitHub 再分发的明确授权。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "712eea3b5256d00cc1c92b1f4e54dbd496ed5e79d0a3f1bafaeeb156e502327b"
+    },
+    "data/cn-provinces.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "由 DataV 城市边界派生，沿用源数据的授权限制。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "3e290341dfe42e855631573372f2c9ffd1028bf385db687ad8caa9fa197f428e"
+    },
+    "data/environment/basins.js": {
+      "status": "withhold",
+      "license": "LicenseRef-HydroSHEDS-Version-1",
+      "reason": "已核实 HydroSHEDS v1 许可允许附条件集成分发；当前 GitHub 包未落实终端许可、下游分发限制及记录等条件，首发暂缓。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "4341c51f7aac7063d16fccaca14299570a993d158a3e28e33be46fd53440c8ba"
+    },
+    "data/environment/boundaries.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "Natural Earth 可拆出；同包 FIR 服务项目说明仅供演示，无明确的公开再分发许可。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "4341c51f7aac7063d16fccaca14299570a993d158a3e28e33be46fd53440c8ba"
+    },
+    "data/environment/physical.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "RESOLVE 群系与 ESA 掩码可按署名条件处理；混包还需核实 DEM 逐源条件、NASA 夜光合成图署名并补齐声明。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "4341c51f7aac7063d16fccaca14299570a993d158a3e28e33be46fd53440c8ba"
+    },
+    "data/environment/terrain.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "ESA 2018 重分类服务、WorldPop、Beck 及 Stanford 气候镜像均标明 CC BY 4.0，Natural Earth 道路属公共领域。可在正式补齐随包署名、许可及修改说明后纳入。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "4341c51f7aac7063d16fccaca14299570a993d158a3e28e33be46fd53440c8ba"
+    },
+    "data/festivals.js": {
+      "status": "include",
+      "license": "MIT",
+      "reason": "lunar-javascript 生成的节日表；保留 vendor/lunar-javascript.LICENSE。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "464742c25cf96111c90e6def14f3575fc1e154d7716fce830e66ab9b52fa3cc8"
+    },
+    "data/globe-ne-atlas.js": {
+      "status": "include",
+      "license": "LicenseRef-Public-Domain",
+      "reason": "Natural Earth 地球轮廓；保留来源说明。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "8f516542053581af5b0c10f36986fe8212b77753e70bfa9f1e5eabdaf9eea90d"
+    },
+    "data/rail-places.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Review-Pending",
+      "reason": "未见 12306 整表再分发许可；2027-01-04 生效的条款明确要求书面许可。另含 DataV 城市范围，暂缓整表。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "e05f8947aa4973ef71b0ddaa2a2c43e95744e2e25a97cbd219fdc6578662f861"
+    },
+    "data/studio-mark-porcelain.svg": {
+      "status": "include",
+      "license": "MIT",
+      "reason": "项目原创图形资源部分随项目源码采用根目录 MIT 许可证；不替第三方素材或商标授予权利。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "b08ef55d553943c238f2b6c97aa4917749f29001570f43c5b540796c14fa111c"
+    },
+    "data/studio-mark-white.svg": {
+      "status": "include",
+      "license": "MIT",
+      "reason": "项目原创图形资源部分随项目源码采用根目录 MIT 许可证；不替第三方素材或商标授予权利。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "b18c115d36b2be12d5fa03f8a341f3a93cf05f786944865952b7aa8f845fef7a"
+    },
+    "data/studio-mark.svg": {
+      "status": "include",
+      "license": "MIT",
+      "reason": "项目原创图形资源部分随项目源码采用根目录 MIT 许可证；不替第三方素材或商标授予权利。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "580401a9a7c1eb1a96fb22fbe7c99574e92a619a6d1532a9b8252c52a6d68340"
+    },
+    "data/studio-upload.svg": {
+      "status": "include",
+      "license": "MIT",
+      "reason": "项目原创图形资源部分随项目源码采用根目录 MIT 许可证；不替第三方素材或商标授予权利。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "0547021c484d90c500d7fb2a97817001b99282b006aab54f8383bc70c50fe2ea"
+    },
+    "data/world-admin-poly.js": {
+      "status": "include",
+      "license": "LicenseRef-Public-Domain",
+      "reason": "Natural Earth 行政边界；保留来源说明。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "7750cb4f96c3c247ab1746ced6db6a3644bf2f8842aed89078f7c58348cb754f"
+    },
+    "data/world-cities.js": {
+      "status": "include",
+      "license": "CC-BY-4.0",
+      "reason": "GeoNames cities15000 及项目公开目的地事实补充；官方导出说明已核实 CC-BY-4.0，署名、许可链接和修改说明见 NOTICE.md。",
+      "review": "docs/DATA_SOURCES.md",
+      "sha256": "2a3c6575c4060d4ea2ef376ab05746edfa427ca649b23fad3af1125ef22f8566"
+    },
+    "data/cn-tianditu.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Tianditu-Visualization",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "review": "docs/DATA_SOURCES.md",
+      "delivery": "omit"
+    },
+    "data/cn-tianditu-counties.js": {
+      "status": "withhold",
+      "license": "LicenseRef-Tianditu-Visualization",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "review": "docs/DATA_SOURCES.md",
+      "delivery": "omit"
+    },
+    "data/中国_省.geojson": {
+      "status": "withhold",
+      "license": "LicenseRef-Tianditu-Visualization",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "review": "docs/DATA_SOURCES.md",
+      "delivery": "omit"
+    },
+    "data/中国_市.geojson": {
+      "status": "withhold",
+      "license": "LicenseRef-Tianditu-Visualization",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "review": "docs/DATA_SOURCES.md",
+      "delivery": "omit"
+    },
+    "data/中国_县.geojson": {
+      "status": "withhold",
+      "license": "LicenseRef-Tianditu-Visualization",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "review": "docs/DATA_SOURCES.md",
+      "delivery": "omit"
+    }
+  }
+}

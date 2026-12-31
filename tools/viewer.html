@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/data-status.js"></script>
+  <script src="../js/ambient-audio.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>足迹星图浏览器 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/viewer.css">
+  <link rel="stylesheet" href="../css/wrapped.css">
+  <link rel="stylesheet" href="../css/roam-insights.css">
+  <link rel="stylesheet" href="../css/environment.css">
+  <link rel="stylesheet" href="../css/roam-orbit.css">
+  <link rel="stylesheet" href="../css/journal.css">
+  <link rel="stylesheet" href="../css/source-drop.css">
+  <link rel="stylesheet" href="../css/import-diagnostics.css">
+  <script src="../js/source-drop.js"></script>
+</head>
+<body>
+  <input id="fileInput" hidden type="file" accept=".csv" multiple>
+  <input id="stayFiles" hidden type="file" accept=".csv" multiple>
+  <input id="trainlogFileInput" hidden type="file" accept=".csv">
+  <div id="map"></div>
+  <div id="globeWrap" class="globe-wrap hidden">
+    <div id="globeMap" class="globe-map"></div>
+    <canvas id="globeOverlay" class="globe-overlay"></canvas>
+    <div id="globeLoading" class="globe-loading hidden">🌐 正在加载 3D 地球引擎...</div>
+  </div>
+
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <button id="welcomeAudio" type="button" data-audio-toggle></button>
+    <button id="welcomeTheme" type="button" data-theme-toggle></button>
+    <div class="welcome-card">
+      <img class="welcome-mark" src="../data/studio-mark.svg" width="52" height="52" alt="">
+      <div class="welcome-eyebrow">LIFELONG JOURNEY</div>
+      <h1 id="welcomeTitle">足迹星图</h1>
+      <p id="welcomeHint">导入足迹，探索你的地图与时间线。</p>
+      <p class="release-data-note" data-release-data="all" role="note" hidden></p>
+      <div id="dropBox" class="drop-box" role="button" tabindex="0" aria-disabled="true" inert>
+        <div class="drop-title"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"><path d="M6 9l6-6 6 6m-6-6v13M3 15v5h18v-5"/></svg>选择 CSV 文件，或拖到页面任意位置</div>
+        <div class="drop-sub">GPS 足迹、Rond 停留日志、交通台账可混合拖入，自动识别</div>
+      </div>
+      <div class="lm-welcome"><button id="welcomeStay">停留日志</button><button id="welcomeLedger">交通台账</button><button id="welcomeReview">漫游总结</button><button id="welcomeAtlas">地理图鉴</button></div>
+      <button type="button" data-import-report hidden>导入报告</button>
+      <button type="button" id="sampleBtn" disabled>使用示例轨迹体验 →</button>
+      <div id="progressWrap" role="status" class="progress-wrap hidden">
+        <div id="progressText">加载中...</div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="hudTopBar" class="hud-top-bar hidden" aria-label="星图工具">
+    <button id="collapseStatsBtn" aria-controls="hudStats" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 19v-7m8 7V5m8 14V9"/></svg>数据概览</button>
+    <button id="panelWrappedBtn" title="打开足迹漫游总结"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg>漫游总结</button>
+    <button id="stayBtn">停留日志</button>
+    <button id="environmentBtn" title="查看地表、气候、水域、空域和个人探索记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>地理图鉴</button>
+    <button id="collapseHudBtn" aria-controls="hudPanel" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h10m6 0h2"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>地图设置</button>
+    <button id="fitViewBtn" title="全览选定时段的足迹" aria-label="全览选定时段的足迹"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button id="hudAudioBtn" type="button" data-audio-toggle></button>
+    <button id="exportPosterBtn" title="导出当前地图视口截图" aria-label="视口截图"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11H2V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  </nav>
+    <div id="hudStats" class="hud-stats hidden" role="region" aria-label="数据概览">
+      <div class="stats-top">
+        <div class="stats-metrics" id="hudStatsBody">
+          <div class="stat-chip"><span class="stat-label">点数</span><span id="statPoints" class="stat-val">—</span></div>
+          <div class="stat-chip"><span class="stat-label">总里程</span><span id="statDist" class="stat-val">—</span></div>
+          <div class="stat-chip"><span class="stat-label">飞行</span><span id="statFlight" class="stat-val">—</span></div>
+          <div class="stat-chip"><span class="stat-label">最高海拔</span><span id="statAlt" class="stat-val">—</span></div>
+          <div class="stat-chip"><span class="stat-label">活跃天数</span><span id="statDays" class="stat-val">—</span></div>
+          <button id="summaryBtn" class="stay-toggle-btn">停留明细</button>
+        </div>
+        <button id="toggleMoreBarBtn" class="icon-btn" title="展开或收起更多功能" aria-controls="hudMoreRow" aria-expanded="false">更多 ▾</button>
+      </div>
+      <div class="stats-second-row">
+        <div id="hotspotsRow" class="hotspots-row"></div>
+        <p class="release-data-note" data-release-data="geography" role="note" hidden></p>
+      </div>
+      <div id="hudMoreRow" class="hud-more-row hidden">
+        <button id="reimportBtn" class="btn-hud">📂 导入 CSV</button>
+        <button id="importTrainlogBtn" class="btn-hud">🚆 交通台账</button>
+        <button id="importStay" class="btn-hud">导入停留日志</button>
+        <button type="button" data-import-report class="btn-hud" hidden>导入报告</button>
+        <span class="hud-data-sep" aria-hidden="true"></span>
+        <button id="trainlogBtn" class="hud-result-btn">🚆 交通台账</button>
+        <button id="gapBtn" class="hud-result-btn">🔍 缺漏识别</button>
+      </div>
+    </div>
+
+  <div id="summaryModal" class="modal-backdrop hidden">
+    <div class="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="summaryTitle" class="modal-title">📋 足迹停留总结表</span>
+          <span id="summaryPeriod" class="modal-period">—</span>
+        </div>
+        <div class="modal-actions">
+          <button id="summaryExportBtn" class="btn-hud btn-hud-primary" style="padding:5px 10px;font-size:11.5px;">⬇️ 导出 CSV</button>
+          <button id="summaryCloseBtn" class="icon-btn">✕ 关闭</button>
+        </div>
+      </div>
+
+      <div id="summaryKpis" class="modal-kpis"></div>
+
+      <div class="modal-toolbar">
+        <div class="modal-tabs">
+          <button class="seg-btn active" data-summary-tab="cities">城市明细</button>
+          <button class="seg-btn" data-summary-tab="provinces">省/州汇总</button>
+          <button class="seg-btn" data-summary-tab="countries">国家/地区汇总</button>
+        </div>
+        <div id="summaryGranularity" class="modal-granularity" role="group" aria-label="海外统计口径">
+          <button class="seg-btn" data-granularity="admin">行政区 1:1</button>
+          <button class="seg-btn active" data-granularity="city">海外细化到城市</button>
+        </div>
+        <div class="modal-filters">
+          <input id="summarySearch" class="modal-input" type="search" placeholder="筛选名称...">
+          <select id="summarySort" class="modal-input" aria-label="排序方式">
+            <option value="stay">按停留时长</option>
+            <option value="days">按活跃天数</option>
+            <option value="first">按首次到达</option>
+            <option value="last">按最近到达</option>
+            <option value="points">按点位数</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="release-data-note" data-release-data="geography" role="note" hidden></p>
+      <div class="modal-table-wrap">
+        <table class="summary-table">
+          <thead id="summaryHead"></thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer">同次到访综合停留达到个人门槛后计入，已按交通台账滤除大交通时段</div>
+    </div>
+  </div>
+
+  <button id="gapClearPill" class="gap-clear-pill hidden">✕ 清除地图缺漏标线</button>
+  <button id="trainlogClearPill" class="gap-clear-pill hidden">✕ 清除行程高亮</button>
+
+  <div id="trainlogModal" class="modal-backdrop hidden">
+    <div class="summary-modal trainlog-modal" role="dialog" aria-modal="true" aria-labelledby="trainlogTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="trainlogTitle" class="modal-title">🚆 大交通行程识别台账 · Trainlog</span>
+          <span id="trainlogPeriod" class="modal-period">未导入 Trainlog CSV</span>
+        </div>
+        <div class="modal-actions">
+          <button id="tlQueueGoBtn" class="btn-hud btn-hud-primary hidden" style="padding:5px 10px;font-size:11.5px;">🛒 待补清单 0 → 去补全</button>
+          <button id="tlEditPlaces" class="icon-btn">站名校正</button>
+          <button id="trainlogImportBtn" class="btn-hud btn-hud-primary" style="padding:5px 10px;font-size:11.5px;">导入 CSV</button>
+          <button id="trainlogClearBtn" class="icon-btn" title="移除本地缓存的 Trainlog">🗑️ 清空台账</button>
+          <button id="trainlogCloseBtn" class="icon-btn">✕ 关闭</button>
+        </div>
+      </div>
+
+      <p class="release-data-note" data-release-data="transport" role="note" hidden></p>
+      <div id="trainlogKpis" class="modal-kpis"></div>
+
+      <div class="modal-toolbar">
+        <div class="modal-tabs">
+          <button class="seg-btn active" data-tl-tab="all">全部行程</button>
+          <button class="seg-btn" data-tl-tab="train">🚄 铁路</button>
+          <button class="seg-btn" data-tl-tab="air">✈️ 航班</button>
+          <button class="seg-btn" data-tl-tab="delayed">🕒 延误 &gt;15m</button>
+        </div>
+        <div class="modal-filters">
+          <input id="trainlogSearch" class="modal-input" type="search" placeholder="搜索车次 / 站点 / 航司...">
+          <select id="trainlogSort" class="modal-input" aria-label="排序方式">
+            <option value="time_desc">按时间倒序</option>
+            <option value="time_asc">按时间正序</option>
+            <option value="dist">按里程降序</option>
+            <option value="delay">按延误幅度</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-table-wrap trainlog-table-wrap">
+        <table class="summary-table trainlog-table">
+          <colgroup>
+            <col style="width:4%">
+            <col style="width:13%">
+            <col style="width:27%">
+            <col style="width:12%">
+            <col style="width:17%">
+            <col style="width:8%">
+            <col style="width:19%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>车次 / 航班</th>
+              <th>起止站点</th>
+              <th>时间</th>
+              <th>发到偏差</th>
+              <th>里程</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="trainlogBody"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer gap-footer"><span>悬停站名可查看原文。</span><button type="button" class="icon-btn" id="tlOpenGaps">查看缺漏识别 →</button></div>
+      <dialog id="tlPlaces" class="tl-dialog" aria-labelledby="tlPlacesTitle">
+        <form id="tlPlaceForm">
+          <header><strong id="tlPlacesTitle">站名校正</strong><button type="button" class="icon-btn" data-dismiss>✕ 关闭</button></header>
+          <p id="tlPlaceLibrary"></p>
+          <label>Trainlog 原名<select class="modal-input" id="tlPlaceList"></select></label>
+          <p id="tlPlaceSource"></p>
+          <label>中文显示名<input class="modal-input" id="tlPlaceName" maxlength="64" required autocomplete="off"></label>
+          <p>保存在本机。再次导入时自动沿用，同一站码或机场三字码的记录会一起更新。</p>
+          <footer><button class="icon-btn" type="button" id="tlDefaultName">恢复自动匹配</button><button class="btn-hud btn-hud-primary" type="submit">保存校正</button></footer>
+        </form>
+      </dialog>
+    </div>
+  </div>
+
+  <div id="gapModal" class="modal-backdrop hidden">
+    <div class="summary-modal trainlog-modal" role="dialog" aria-modal="true" aria-labelledby="gapTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="gapTitle" class="modal-title">🔍 缺漏识别</span>
+          <span id="gapPeriod" class="modal-period">—</span>
+        </div>
+        <div class="modal-actions">
+          <button id="gapQueueGoBtn" class="btn-hud btn-hud-primary hidden" style="padding:5px 10px;font-size:11.5px;">🛒 待补清单 0 → 去补全</button>
+          <button id="gapOverlayBtn" class="icon-btn">🗺️ 地图标出</button>
+          <button id="gapExportBtn" class="btn-hud btn-hud-primary" style="padding:5px 10px;font-size:11.5px;">⬇️ 导出清单</button>
+          <button id="gapCloseBtn" class="icon-btn">✕ 关闭</button>
+        </div>
+      </div>
+
+      <div id="gapKpis" class="modal-kpis"></div>
+
+      <div class="modal-toolbar">
+        <div class="modal-tabs">
+          <button class="seg-btn active" data-gap-tab="valid">全部缺漏</button>
+          <button class="seg-btn" data-gap-tab="flight">✈️ 航班</button>
+          <button class="seg-btn" data-gap-tab="rail">🚄 铁路</button>
+          <button class="seg-btn" data-gap-tab="long_gap">⏳ 断记</button>
+          <button class="seg-btn" data-gap-tab="teleport">⚡ 飘点</button>
+        </div>
+        <div class="modal-filters">
+          <input id="gapSearch" class="modal-input" type="search" placeholder="车次 / 航班 / 地点" aria-label="搜索缺漏行程">
+          <span class="kpi-label" title="仅用于相邻定位点的断记筛选">断点 ≥</span>
+          <input id="gapMinDist" aria-label="GPS 断点最小距离（公里）" class="modal-input gap-num-input" type="number" min="1" step="5" value="20">
+          <span class="kpi-label">km</span>
+          <span class="kpi-label" style="margin-left:4px;">间隔≥</span>
+          <input id="gapMinMin" aria-label="GPS 断点最小间隔（分钟）" class="modal-input gap-num-input" type="number" min="1" step="5" value="5">
+          <span class="kpi-label">分</span>
+          <select id="gapSort" class="modal-input" aria-label="缺漏排序">
+            <option value="severity">按缺漏程度</option>
+            <option value="dist">按距离降序</option>
+            <option value="time_desc">按时间倒序</option>
+            <option value="time_asc">按时间正序</option>
+            <option value="dur">按时长降序</option>
+            <option value="speed">按均速降序</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-table-wrap trainlog-table-wrap">
+        <table class="summary-table trainlog-table">
+          <colgroup>
+            <col style="width:4%">
+            <col style="width:11%">
+            <col style="width:22%">
+            <col style="width:15%">
+            <col style="width:12%">
+            <col style="width:16%">
+            <col style="width:20%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>类型</th>
+              <th>起止地 · 行程</th>
+              <th>时段</th>
+              <th>时长 · 距离</th>
+              <th>记录情况</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="gapBody"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer gap-footer"><span id="gapNote"></span><button class="icon-btn" id="gapMore" hidden>显示更多</button></div>
+      <dialog id="gapDetail" class="tl-dialog" aria-labelledby="gapDetailTitle">
+        <header><strong id="gapDetailTitle"></strong><button type="button" class="icon-btn" data-dismiss>✕ 关闭</button></header>
+        <div id="gapDetailInfo"></div>
+      </dialog>
+    </div>
+  </div>
+
+  <aside id="hudPanel" class="hud-panel hidden">
+    <div class="hud-head">
+      <span class="hud-title">地图设置</span>
+      <button id="panelCloseBtn" class="icon-btn" aria-label="收起地图设置">×</button>
+    </div>
+
+    <div class="hud-body">
+      <div class="ctrl-group">
+        <div class="ctrl-label">视图</div>
+        <div class="seg-btns cols-2">
+          <button class="seg-btn active" data-viewmode="2d" id="btnView2D">2D 平面</button>
+          <button class="seg-btn" data-viewmode="3d" id="btnView3D" title="支持拖动旋转与右键倾斜视角">3D 球面</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">全局外观</div>
+        <div class="seg-btns cols-2" role="group" aria-label="全局外观">
+          <button class="seg-btn" data-theme-choice="cosmos">苍穹</button>
+          <button class="seg-btn" data-theme-choice="porcelain">瓷白</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label">底图</div>
+        <div class="seg-btns map-choices">
+          <button class="seg-btn" data-basemap="street">街道</button>
+          <button class="seg-btn" data-basemap="topo">景观</button>
+          <button class="seg-btn" data-basemap="imagery">影像</button>
+          <button class="seg-btn" data-basemap="relief" title="自然地形与山脉阴影">地形</button>
+        </div>
+        <div id="mapLoadHint" role="status" hidden><span>在线底图未加载，当前显示本地轮廓。</span><button class="icon-btn" id="retryMap">重试</button></div>
+        <label class="toggle-line">
+          <span>国界线</span>
+          <input id="toggleBorders" type="checkbox" checked>
+        </label>
+        <label class="toggle-line">
+          <span>地名标注</span>
+          <input id="toggleLabels" type="checkbox" checked>
+        </label>
+        <label class="toggle-line">
+          <span>点亮已到访行政区</span>
+          <input id="toggleAdminPoly" type="checkbox">
+        </label>
+        <div id="placeControls" hidden>
+          <label class="toggle-line"><span>停留地点</span><input id="togglePlaces" type="checkbox" checked></label>
+          <div id="placeLegend" class="place-legend" aria-label="按主要活动筛选地点"></div>
+        </div>
+        <div id="adminColorRow" class="admin-color-row hidden">
+          <span class="admin-color-label">行政区色</span>
+          <div class="admin-color-swatches">
+            <button type="button" class="admin-swatch active" data-admin-color="#f59e0b" title="琥珀金" style="background:#f59e0b"></button>
+            <button type="button" class="admin-swatch" data-admin-color="#0ea5e9" title="蔚海蓝" style="background:#0ea5e9"></button>
+            <button type="button" class="admin-swatch" data-admin-color="#10b981" title="翡翠绿" style="background:#10b981"></button>
+            <button type="button" class="admin-swatch" data-admin-color="#f43f5e" title="珊瑚红" style="background:#f43f5e"></button>
+            <button type="button" class="admin-swatch" data-admin-color="#8b5cf6" title="暮光紫" style="background:#8b5cf6"></button>
+            <button type="button" class="admin-swatch" data-admin-color="#94a3b8" title="银雾灰" style="background:#94a3b8"></button>
+            <label class="admin-color-custom" title="自定义颜色">
+              <input id="adminColorPicker" type="color" value="#f59e0b" aria-label="自定义行政区颜色">
+              <span>自选</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">轨迹筛选</div>
+        <label class="toggle-line">
+          <span>不显示航迹</span>
+          <input id="toggleHideFlights" type="checkbox">
+        </label>
+        <label class="toggle-line">
+          <span>不显示铁路轨迹</span>
+          <input id="toggleHideRails" type="checkbox">
+        </label>
+        <div id="transitFilterHint" class="hud-subhint"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">着色</div>
+        <div class="seg-btns">
+          <button class="seg-btn active" data-mode="density">流光密度</button>
+          <button class="seg-btn" data-mode="time">时间色谱</button>
+          <button class="seg-btn" data-mode="altitude">海拔速度</button>
+        </div>
+      </div>
+
+      <div id="paletteGroup" class="ctrl-group">
+        <div class="ctrl-label">色带</div>
+        <div class="swatch-row">
+          <button class="swatch-btn active" data-palette="amber">
+            <span class="swatch-bar" style="background:linear-gradient(90deg,#a84818,#fbb034,#fffbe8)"></span>琥珀
+          </button>
+          <button class="swatch-btn" data-palette="aurora">
+            <span class="swatch-bar" style="background:linear-gradient(90deg,#12668a,#38bdf8,#f0fdff)"></span>极光
+          </button>
+          <button class="swatch-btn" data-palette="magma">
+            <span class="swatch-bar" style="background:linear-gradient(90deg,#7e2282,#fb7185,#fff5eb)"></span>熔岩
+          </button>
+          <button class="swatch-btn" data-palette="ink">
+            <span class="swatch-bar" style="background:linear-gradient(90deg,#6366f1,#c7d2fe,#f8fafc)"></span>星靛
+          </button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>参数</span>
+          <button id="resetStyleBtn" class="icon-btn" style="padding:2px 6px;font-size:10px">重置</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>曝光</span><span id="exposureVal">1.00</span></div>
+          <input id="exposureSlider" type="range" min="0.35" max="2.2" step="0.05" value="1.0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>点径</span><span id="pointVal">1.00x</span></div>
+          <input id="pointSlider" type="range" min="0.5" max="2.2" step="0.05" value="1.0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>柔光</span><span id="glowVal">45%</span></div>
+          <input id="glowSlider" type="range" min="0" max="1" step="0.05" value="0.45">
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="hudTimeline" class="hud-timeline hidden">
+    <span id="timelineImportHint" role="status" hidden>拖到任意位置即可导入足迹、停留日志或交通台账</span>
+    <div id="yearPills" class="year-pills"></div>
+    <div class="timeline-controls">
+      <button id="playBtn" class="icon-btn">▶ 回放</button>
+      <button id="playSpeedBtn" class="icon-btn">5×</button>
+      <div class="date-inputs">
+        <input id="dateStart" class="date-input" type="date" aria-label="开始日期">
+        <span class="date-sep">~</span>
+        <input id="dateEnd" class="date-input" type="date" aria-label="结束日期">
+      </div>
+      <div class="dual-range">
+        <div class="dual-track"></div>
+        <div id="dualFill" class="dual-fill"></div>
+        <input id="rangeMin" type="range" min="0" max="1000" value="0">
+        <input id="rangeMax" type="range" min="0" max="1000" value="1000">
+      </div>
+      <span id="timeReadout" class="time-readout">—</span>
+    </div>
+  </div>
+
+  <div id="dayReturn" class="hidden">
+    <button id="dayReturnOpen">← 返回漫游</button>
+    <button id="dayReturnClose" aria-label="留在当天，关闭返回提示">✕</button>
+  </div>
+  <button id="sampleTag" class="hidden">示例轨迹 · 导入我的数据</button>
+  <div id="pointTip" class="point-tip hidden"></div>
+  <div id="wrappedOverlay" class="wr-overlay hidden" role="dialog" aria-modal="true" aria-label="足迹漫游回顾"></div>
+  <div id="geoAtlas" class="wr-overlay hidden" role="dialog" aria-modal="true" aria-label="地理图鉴"></div>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/import-diagnostics.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/local-cache.js"></script>
+  <script src="../data/rail-places.js"></script>
+  <script src="../data/airport-places.js"></script>
+  <script src="../js/transport-places.js"></script>
+  <script src="../js/rail-review.js"></script>
+  <script src="../js/trainlog-engine.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../data/cn-cities-poly.js"></script>
+  <script src="../data/cn-provinces.js"></script>
+  <script src="../js/china-boundaries.js"></script>
+  <script src="../data/world-admin-poly.js"></script>
+  <script src="../data/world-cities.js"></script>
+  <script src="../data/globe-ne-atlas.js"></script>
+  <script>if (window.FP && window.FP.Bus) window.FP.Bus.attachSharedGeo();</script>
+  <script src="../js/gazetteer.js"></script>
+  <script src="../js/atlas-routes.js"></script>
+  <script src="../js/viewer-engine.js"></script>
+  <script src="../js/viewer-renderer.js"></script>
+  <script src="../js/viewer-globe.js"></script>
+  <script src="../js/wrapped-export.js"></script>
+  <script src="../js/travel-trends.js"></script>
+  <script src="../js/roam-data.js"></script>
+  <script src="../js/roam-street-map.js"></script>
+  <script src="../vendor/tz-lookup/tz.js"></script>
+  <script src="../js/environment-data.js"></script>
+  <script src="../js/environment-sun.js"></script>
+  <script src="../js/environment-analysis.js"></script>
+  <script src="../js/environment-weather.js"></script>
+  <script src="../js/environment-basemap.js"></script>
+  <script src="../js/environment-map.js"></script>
+  <script src="../js/stay-achievements.js"></script>
+  <script src="../data/festivals.js"></script>
+  <script src="../js/festivals.js"></script>
+  <script src="../js/environment-achievements.js"></script>
+  <script src="../js/environment-records.js"></script>
+  <script src="../js/environment-views.js"></script>
+  <script src="../js/region-map.js"></script>
+  <script src="../js/environment-controls.js"></script>
+  <script src="../js/roam-insights.js"></script>
+  <script src="../js/roam-orbit.js"></script>
+  <script src="../js/roam-week.js"></script>
+  <script src="../js/viewer-wrapped.js"></script>
+  <script src="../js/stay-log.js"></script>
+  <script src="../js/place-map.js"></script>
+  <script src="../js/journal.js"></script>
+  <script src="../js/viewer-ui.js"></script>
+</body>
+</html>

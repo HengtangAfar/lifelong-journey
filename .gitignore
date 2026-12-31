@@ -1,0 +1,71 @@
+# OS and editor metadata
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local dependencies, caches, and test output
+/local-only/
+/.venv/
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+playwright-report/
+test-results/
+coverage/
+*.log
+
+# Local credentials and exported personal configuration
+.env
+.env.*
+!.env.example
+/user-profile.json
+/user-profile-*.json
+/profile/user-profile.json
+/profile/user-profile-*.json
+
+# Private imports, backups, and promotional work
+/private/
+/imports/
+/backup/
+/backups/
+/temp/
+/tmp/
+/promo/
+/promos/
+/promotion/
+/宣传视频/
+/Footprint_Studio-before-*.tar.gz
+/Footprint_Studio-*.zip
+
+# Third-party datasets awaiting redistribution clearance; see docs/DATA_SOURCES.md
+/data/airport-places.js
+/data/cn-cities-poly.js
+/data/cn-counties.js
+/data/cn-provinces.js
+/data/cn-tianditu.js
+/data/cn-tianditu-counties.js
+/data/中国_省.geojson
+/data/中国_市.geojson
+/data/中国_县.geojson
+/data/environment/basins.js
+/data/environment/boundaries.js
+/data/environment/physical.js
+/data/environment/terrain.js
+/data/rail-places.js
+
+# Generated release placeholders (no source dataset contents)
+!/data/airport-places.js
+!/data/cn-cities-poly.js
+!/data/cn-counties.js
+!/data/cn-provinces.js
+!/data/environment/basins.js
+!/data/environment/boundaries.js
+!/data/environment/physical.js
+!/data/environment/terrain.js
+!/data/rail-places.js

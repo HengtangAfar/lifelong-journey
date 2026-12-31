@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/data-status.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能批量补全 · 大交通与待补清单 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <style>
+    .batch-sources {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .batch-src-card {
+      border: 1px solid var(--fp-border);
+      background: var(--fp-surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .batch-src-card:hover {
+      border-color: var(--fp-blue);
+    }
+    .batch-src-card.ready {
+      border-color: rgba(22, 163, 74, 0.35);
+      background: var(--fp-good-bg);
+    }
+    .batch-src-title {
+      font-size: 11.5px;
+      font-weight: 750;
+      color: var(--fp-ink);
+    }
+    .batch-src-meta {
+      font-size: 11px;
+      color: var(--fp-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .batch-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      background: var(--fp-surface-2);
+      border-radius: 9px;
+      padding: 3px;
+      margin-bottom: 8px;
+    }
+    .batch-mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--fp-text);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .batch-mode-btn.active {
+      background: var(--fp-surface-2);
+      color: var(--fp-blue);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    .batch-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .batch-type-pills {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .batch-pill {
+      border: 1px solid var(--fp-border);
+      background: var(--fp-surface-2);
+      color: var(--fp-text);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .batch-pill.active {
+      background: var(--fp-ink);
+      color: #ffffff;
+      border-color: var(--fp-ink);
+    }
+    .batch-task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--fp-border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .batch-task-row:hover {
+      background: var(--fp-surface-2);
+    }
+    .batch-task-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .batch-task-title {
+      font-weight: 700;
+      color: var(--fp-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .batch-task-sub {
+      font-size: 11px;
+      color: var(--fp-muted);
+      margin-top: 2px;
+    }
+    .batch-task-acts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .batch-mini-btn {
+      border: 1px solid var(--fp-border-strong);
+      background: var(--fp-surface-2);
+      color: var(--fp-text);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .batch-mini-btn:hover {
+      border-color: var(--fp-blue);
+      color: var(--fp-blue);
+    }
+  </style>
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>智能批量补全</h1>
+    </div>
+
+    <div class="content">
+      <p class="release-data-note" data-release-data="transport" role="note" hidden></p>
+      <div class="section">
+        <div class="section-title">
+          <span>① 数据源就绪状态</span>
+          <button id="btn-reload-sources" class="btn btn-secondary btn-sm">刷新扫描</button>
+        </div>
+        <div class="batch-sources">
+          <div id="card-main-src" class="batch-src-card" title="点击导入或更换主足迹 CSV">
+            <div class="batch-src-title">主足迹数据</div>
+            <div id="meta-main-src" class="batch-src-meta">读取缓存中...</div>
+            <input id="pick-main-file" type="file" accept=".csv" multiple style="display:none">
+          </div>
+          <div id="card-tl-src" class="batch-src-card" title="点击导入或更换 Trainlog CSV">
+            <div class="batch-src-title">大交通台账</div>
+            <div id="meta-tl-src" class="batch-src-meta">读取缓存中...</div>
+            <input id="pick-tl-file" type="file" accept=".csv" style="display:none">
+          </div>
+        </div>
+        <div id="batch-diag-hint" class="hint"></div>
+      </div>
+
+      <div class="section">
+        <div class="batch-mode-tabs">
+          <button type="button" class="batch-mode-btn active" id="tab-auto-mode">大交通记录</button>
+          <button type="button" class="batch-mode-btn" id="tab-queue-mode">待补清单 · 0</button>
+        </div>
+
+        <input type="search" id="inp-task-search" class="input" placeholder="筛选车次 / 航班 / 站名..." style="margin-bottom:6px;padding:5px 8px;font-size:12px;">
+
+        <div class="batch-filter-bar">
+          <div class="batch-type-pills" id="batch-type-filter">
+            <button type="button" class="batch-pill active" data-btype="all">全部</button>
+            <button type="button" class="batch-pill" data-btype="train">铁路</button>
+            <button type="button" class="batch-pill" data-btype="air">航班</button>
+          </div>
+          <label class="check" style="margin:0;font-size:11.5px;">
+            <input type="checkbox" id="chk-only-missing">
+            <span>仅看待补</span>
+          </label>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="batch-mini-btn" id="btn-sel-all">全选</button>
+            <button type="button" class="batch-mini-btn" id="btn-sel-none">清空</button>
+          </div>
+        </div>
+
+        <div id="wrap-post-cutoff" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
+          <label class="check" style="margin:0;">
+            <input type="checkbox" id="chk-post-cutoff" disabled>
+            <span id="lbl-post-cutoff">按起始日筛选</span>
+          </label>
+          <input type="date" id="inp-cutoff-date" class="input" style="width:132px;margin:0;padding:3px 6px;font-size:11.5px;">
+        </div>
+
+        <div id="batch-task-list" class="scroll-list" style="max-height:245px;"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">② 批量生成与导出</div>
+        <div class="row" style="margin-bottom:8px;">
+          <div>
+            <label class="hint">铁路采样 · 秒/点</label>
+            <input type="number" id="inp-rail-sec" class="input" value="3" min="1" max="60">
+          </div>
+          <div>
+            <label class="hint">航班采样 · 秒/点</label>
+            <input type="number" id="inp-air-sec" class="input" value="3" min="1" max="60">
+          </div>
+          <div>
+            <label class="hint">吸附阈值 · 米</label>
+            <input type="number" id="inp-snap-m" class="input" value="1500" min="100" step="100">
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:8px;">
+          <div>
+            <label class="hint">铁路侧向容差 · 米</label>
+            <input type="number" id="inp-lateral-tol" class="input" value="200" min="0" step="10">
+          </div>
+          <div>
+            <label class="hint">同向夹角 · 度</label>
+            <input type="number" id="inp-angle-tol" class="input" value="35" min="5" max="90" step="5">
+          </div>
+          <div>
+            <label class="hint">实录缺口判定 · 秒</label>
+            <input type="number" id="inp-min-gap-sec" class="input" value="15" min="5" step="5">
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-batch-generate" disabled>一键补全已选 0 段</button>
+        <div id="batch-gen-stats" class="stats hidden"></div>
+        <div id="batch-trim-bar" class="trim-bar hidden">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-batch-del-single">点删补点</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-batch-del-box">⬚ 框选删补点</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-batch-del-undo" disabled>↩ 撤销</button>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          <button type="button" class="btn btn-primary" id="btn-batch-basket" disabled>＋ 加入补丁篮</button>
+          <button type="button" class="btn btn-success" id="btn-batch-download" disabled>导出纯新增 CSV</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#10b981"></span>铁路生成点</span>
+        <span class="legend-item"><span class="dot" style="background:#2563eb"></span>航班航迹点</span>
+        <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>参考骨架线</span>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/local-cache.js"></script>
+  <script src="../data/rail-places.js"></script>
+  <script src="../data/airport-places.js"></script>
+  <script src="../js/transport-places.js"></script>
+  <script src="../js/rail-review.js"></script>
+  <script src="../js/trainlog-engine.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../js/aircraft-engine.js"></script>
+  <script src="../js/aircraft-validator.js"></script>
+  <script src="../js/transit-batch-ui.js"></script>
+</body>
+</html>

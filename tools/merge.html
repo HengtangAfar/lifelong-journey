@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>足迹多段批量合并器 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>多段批量合并</h1>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="drop" id="drop-zone">
+          拖入或点击导入多个 CSV
+          <input type="file" id="file-input" accept=".csv" multiple style="display:none">
+        </div>
+        <div class="row" style="margin-top:6px;">
+          <button id="useSharedMainBtn" class="btn btn-secondary btn-sm hidden" style="flex:1">复用主数据</button>
+          <button id="importBasketBtn" class="btn btn-secondary btn-sm hidden" style="flex:1">导入补丁篮</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span>已导入段落 · 可调优先级</span>
+          <button class="btn btn-secondary btn-sm hidden" id="btn-clear">清空</button>
+        </div>
+        <div id="file-list" class="scroll-list">
+          <div class="list-item"><span class="hint">尚未导入 CSV</span></div>
+        </div>
+      </div>
+
+      <div id="merge-controls" class="section hidden">
+        <div class="section-title">冲突处理与导出</div>
+        <label class="hint" for="dedupMode">同秒冲突策略</label>
+        <select id="dedupMode" class="select">
+          <option value="accuracy" selected>保留精度更高点</option>
+          <option value="first">靠前段落优先</option>
+          <option value="last">靠后段落优先</option>
+          <option value="none">不去重</option>
+        </select>
+        <div id="stats-card" class="stats"></div>
+        <div id="overlap-warn" class="warn-card hidden"></div>
+        <button class="btn btn-primary" id="btn-merge-download">排序合并并导出 CSV</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../js/merge-ui.js"></script>
+</body>
+</html>

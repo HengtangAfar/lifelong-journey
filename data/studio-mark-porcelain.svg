@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="mark-title-porcelain">
+  <title id="mark-title-porcelain">浮生图志 · 星盘山河 · 瓷白</title>
+  <defs>
+    <radialGradient id="lj-sky-p" cx="35%" cy="24%" r="78%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="62%" stop-color="#edf5f9"/>
+      <stop offset="100%" stop-color="#d5e6f0"/>
+    </radialGradient>
+    <linearGradient id="lj-ring-p" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#17597d"/>
+      <stop offset="56%" stop-color="#227988"/>
+      <stop offset="100%" stop-color="#c46c1b"/>
+    </linearGradient>
+    <linearGradient id="lj-mt-far-p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5da9b0" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#2a6d82" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="lj-mt-near-p" x1="0.15" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#2a8890"/>
+      <stop offset="58%" stop-color="#165a74"/>
+      <stop offset="100%" stop-color="#0d3a54"/>
+    </linearGradient>
+    <linearGradient id="lj-arc-p" x1="16%" y1="78%" x2="76%" y2="24%">
+      <stop offset="0%" stop-color="#f0b055" stop-opacity=".82"/>
+      <stop offset="50%" stop-color="#d87b1e"/>
+      <stop offset="100%" stop-color="#c96b16"/>
+    </linearGradient>
+    <radialGradient id="lj-glow-p" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2a23a" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#f2a23a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="lj-clip-p">
+      <circle cx="48" cy="48" r="42.5"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="48" cy="48" r="44.5" fill="url(#lj-sky-p)"/>
+
+  <g clip-path="url(#lj-clip-p)">
+    <!-- Subtle celestial globe meridians -->
+    <ellipse cx="48" cy="48" rx="22" ry="42.5" fill="none" stroke="#185a7d" stroke-width="1" stroke-opacity=".14"/>
+    <ellipse cx="48" cy="51" rx="43" ry="17" fill="none" stroke="#185a7d" stroke-width="1" stroke-opacity=".13"/>
+
+    <!-- Guiding star halo -->
+    <circle cx="65.5" cy="28.5" r="13.5" fill="url(#lj-glow-p)"/>
+
+    <!-- Distant mountain range -->
+    <path d="M36 69 L58 46 Q61 43 64 46 L89 72 L89 94 L34 94 Z" fill="url(#lj-mt-far-p)"/>
+
+    <!-- Near celadon-prussian mountain ridge + crest highlight -->
+    <path d="M5 72 L30 43 Q33.5 39 37 43 L60 69 L72 79 L72 95 L5 95 Z" fill="url(#lj-mt-near-p)"/>
+    <path d="M33.5 41.2 L47 56.5" fill="none" stroke="#a6e3de" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".65"/>
+
+    <!-- Horizon water reflection band -->
+    <path d="M5 74 Q48 67 91 74 L91 95 L5 95 Z" fill="#103d58" fill-opacity=".18"/>
+
+    <!-- Great-circle journey arc -->
+    <path d="M23 69 C32 55 47 42 65.5 28.5" fill="none" stroke="url(#lj-arc-p)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M18 76 Q46 66 77 73" fill="none" stroke="#c86f1c" stroke-width="1.35" stroke-linecap="round" stroke-opacity=".35"/>
+
+    <!-- Origin point -->
+    <circle cx="23" cy="69" r="3.1" fill="#ffffff" stroke="#14587b" stroke-width="2"/>
+
+    <!-- Companion starlight specks -->
+    <circle cx="31" cy="24" r="1.4" fill="#22758a" opacity=".5"/>
+    <circle cx="46" cy="18" r="1.15" fill="#c9721e" opacity=".55"/>
+
+    <!-- Four-point guiding star -->
+    <path d="M65.5 19 Q67 27 75 28.5 Q67 30 65.5 38 Q64 30 56 28.5 Q64 27 65.5 19 Z" fill="#c96b16"/>
+  </g>
+
+  <!-- Astrolabe outer bezel & cardinal ticks -->
+  <circle cx="48" cy="48" r="44.2" fill="none" stroke="url(#lj-ring-p)" stroke-width="2.6"/>
+  <circle cx="48" cy="48" r="39.8" fill="none" stroke="#185474" stroke-width=".75" stroke-opacity=".22"/>
+  <path d="M48 4.5 V9 M48 87 V91.5 M4.5 48 H9 M87 48 H91.5" fill="none" stroke="#185474" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".68"/>
+</svg>

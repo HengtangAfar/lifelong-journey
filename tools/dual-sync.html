@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/data-status.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双机增量补齐 · 主数据 / 增补数据 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <link rel="stylesheet" href="../css/dual-sync.css">
+  <link rel="stylesheet" href="../css/workspace-shell.css">
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body class="dual-editor">
+  <header class="ws-topbar">
+    <span class="ws-title">双机增量补齐</span>
+    <nav class="ws-tabs" aria-label="当前工具"><span class="ws-tab active">主数据 / 增补数据</span></nav>
+    <button class="ws-theme" data-theme-toggle></button>
+  </header>
+  <main class="ws-stage">
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>双机增量补齐</h1>
+    </div>
+
+    <div class="content">
+      <p class="release-data-note" data-release-data="geography" role="note" hidden></p>
+      <div class="section">
+        <div class="section-title">① 设定节点并导入双机 CSV</div>
+
+        <div class="since-node-card">
+          <div class="since-head">
+            <span>增量起始节点</span>
+            <span class="since-badge">不存缓存</span>
+          </div>
+          <div class="date-filter-row" style="margin-bottom:0;">
+            <input id="syncDateStart" class="date-inp" type="date" aria-label="起始日期">
+            <span class="hint" style="margin:0">~</span>
+            <input id="syncDateEnd" class="date-inp" type="date" aria-label="结束日期">
+          </div>
+          <div class="since-presets">
+            <button type="button" class="since-chip" data-since-preset="7d">近7天</button>
+            <button type="button" class="since-chip" data-since-preset="30d">近30天</button>
+            <button type="button" class="since-chip" data-since-preset="month">本月</button>
+            <button type="button" class="since-chip active" data-since-preset="all">全部</button>
+          </div>
+        </div>
+
+        <div class="dual-drops">
+          <div class="drop dual-drop ios" id="iosDrop">
+            <div class="drop-title">主数据 CSV</div>
+            <div class="hint" id="iosDropHint">点击或拖入主数据 CSV</div>
+            <input id="iosFile" type="file" accept=".csv" style="display:none">
+          </div>
+          <button id="useSharedMainBtn" class="btn btn-secondary hidden" style="margin-top:0;">复用已加载主数据</button>
+          <div id="iosStats" class="stats hidden"></div>
+
+          <div class="drop dual-drop and" id="andDrop">
+            <div class="drop-title">增补数据 CSV</div>
+            <div class="hint" id="andDropHint">点击或拖入增补数据 CSV · 可多选</div>
+            <input id="andFile" type="file" accept=".csv" multiple style="display:none">
+          </div>
+          <div id="andStats" class="stats hidden"></div>
+        </div>
+
+        <div id="quickExportCard" class="quick-export-card hidden">
+          <div id="quickExportSummary" class="quick-export-summary"></div>
+          <button id="quickExportBtn" type="button" class="btn btn-success" disabled>一键导出建议增补 CSV</button>
+        </div>
+      </div>
+
+      <div id="syncControls" class="hidden">
+        <div class="section">
+          <div class="section-title">
+            <span>② 补齐策略</span>
+            <button id="runAnalyzeBtn" class="btn btn-secondary btn-sm">重新比对</button>
+          </div>
+
+          <div class="param-grid">
+            <label class="param-cell">
+              <span>最小缺口(s)</span>
+              <input id="minGapSec" type="number" min="3" max="3600" step="1" value="20">
+            </label>
+            <label class="param-cell">
+              <span>安全边距(s)</span>
+              <input id="edgeMarginSec" type="number" min="0" max="60" step="1" value="2">
+            </label>
+            <label class="param-cell">
+              <span>最大精度(m)</span>
+              <input id="maxAcc" type="number" min="0" max="1000" step="5" value="65">
+            </label>
+            <label class="param-cell">
+              <span>精度差阈值(m)</span>
+              <input id="accDiffMin" type="number" min="1" max="200" step="1" value="10">
+            </label>
+          </div>
+
+          <div class="check-row">
+            <label class="check-item"><input id="chkSpatialJump" type="checkbox" checked> 空间断档补点 (&gt;120m)</label>
+            <label class="check-item"><input id="chkAccUpgrade" type="checkbox" checked> 精度优于主数据补点</label>
+            <label class="check-item"><input id="chkOutliers" type="checkbox" checked> 过滤增补数据飘点</label>
+            <label class="check-item"><input id="chkConflicts" type="checkbox" checked> 侦测主数据留置冲突</label>
+          </div>
+
+          <div id="syncSummary" class="kpi-mini-grid"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <span>③ 增补片段清单</span>
+            <span>
+              <button id="selectAllBtn" class="btn btn-secondary btn-sm">全选补齐</button>
+              <button id="selectNoneBtn" class="btn btn-secondary btn-sm">全不选</button>
+            </span>
+          </div>
+
+          <div class="tab-bar" id="segFilterTabs">
+            <button class="tab-btn active" data-seg-tab="all">全部</button>
+            <button class="tab-btn" data-seg-tab="outing">独立出行</button>
+            <button class="tab-btn" data-seg-tab="signal">信号断点</button>
+            <button class="tab-btn" data-seg-tab="accuracy">精度补强</button>
+            <button class="tab-btn" data-seg-tab="conflict">⚠️ 留置冲突</button>
+          </div>
+
+          <div id="segmentList" class="scroll-list seg-scroll"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">④ 导出增补 CSV</div>
+          <label class="radio-card">
+            <input type="radio" name="exportMode" value="patch_only" checked>
+            <span>仅导出增补点</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="exportMode" value="merged_clean">
+            <span>合并主数据与增补点</span>
+          </label>
+
+          <div id="mergeCleanBox" class="merge-clean-box hidden">
+            <label class="check-item" style="font-weight:700;color:var(--fp-ink);">
+              <input id="chkCleanPrimaryOnMerge" type="checkbox">
+              <span>同步清理主数据低精度及瞬移飘点</span>
+            </label>
+            <div id="mergeCleanParams" class="merge-clean-params hidden">
+              <label>精度 &gt; <input id="mergeCleanMaxAcc" type="number" min="10" max="2000" step="10" value="100"> m</label>
+              <label>仅清理此日起 <input id="mergeCleanSince" type="date" aria-label="主数据清洗起始日期"></label>
+            </div>
+            <div id="mergeCleanHint" class="hint" style="margin-top:4px;"></div>
+          </div>
+
+          <div id="conflictExportWarn" class="warn-card hidden">
+            ⚠️ 当前勾选了「留置冲突」片段：仅导出增补点并导入主库会与同期主数据静止点混叠产生折返线；建议保持取消勾选冲突段，或改用「全量安全合并版」。
+          </div>
+
+          <div class="row" style="margin-top:8px;">
+            <button id="addToBasketBtn" class="btn btn-primary" disabled>＋ 加入补丁篮</button>
+            <button id="exportBtn" class="btn btn-success" disabled>导出增量 CSV</button>
+          </div>
+          <div id="exportFeedback" class="hint" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#64748b"></span>主数据</span>
+        <span class="legend-item"><span class="dot" style="background:#10b981"></span>增补数据</span>
+        <span class="legend-item"><span class="dot" style="background:#6366f1"></span>精度补强</span>
+        <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>衔接缝</span>
+        <span class="legend-item"><span class="dot" style="background:#ef4444"></span>留置冲突</span>
+      </div>
+    </div>
+  </aside>
+  </main>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../data/cn-cities-poly.js"></script>
+  <script src="../js/china-boundaries.js"></script>
+  <script src="../data/world-admin-poly.js"></script>
+  <script src="../data/world-cities.js"></script>
+  <script src="../data/globe-ne-atlas.js"></script>
+  <script>if (window.FP && window.FP.Bus) window.FP.Bus.attachSharedGeo();</script>
+  <script src="../js/gazetteer.js"></script>
+  <script src="../js/dual-sync-engine.js"></script>
+  <script src="../js/dual-sync-ui.js"></script>
+</body>
+</html>

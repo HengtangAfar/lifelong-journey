@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞机航迹补全 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/aircraft.css">
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>飞机航迹补全</h1>
+      <p>以原始定位为锚点，逐段检查补点依据。</p>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-title">① 导入航迹 CSV</div>
+        <div class="drop" id="drop">
+          点击或拖入 CSV
+          <div class="hint">latitude · longitude · dataTime</div>
+          <input id="file" type="file" accept=".csv" style="display:none">
+        </div>
+        <button id="useSharedMainBtn" class="btn btn-secondary hidden" style="margin-top:6px;">复用已加载主数据</button>
+        <div id="flightRange" class="hidden">
+          <p class="hint">这份文件包含多段记录。请选取一段航程，合并导出也只包含所选时段。</p>
+          <select id="flightDays" class="input" aria-label="按日期选取航段"></select>
+          <div class="row"><input id="flightStart" type="datetime-local" aria-label="航段开始" class="input"><input id="flightEnd" type="datetime-local" aria-label="航段结束" class="input"></div>
+          <button id="flightLoad" class="btn btn-secondary">载入选定航段</button>
+        </div>
+        <div id="stats" class="stats hidden"></div>
+        <div id="outlierBar" class="delete-note hidden"></div>
+      </div>
+
+      <div id="controls" class="hidden">
+        <div class="section">
+          <div class="section-title">
+            <span>② 缺口列表</span>
+            <span>
+              <button id="selectFlightGaps" class="btn btn-secondary btn-sm">仅飞行</button>
+              <button id="selectAllGaps" class="btn btn-secondary btn-sm">全选</button>
+            </span>
+          </div>
+          <div id="gapSummary" class="hint"></div>
+          <div id="gapList" class="scroll-list"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">③ 引导与参考航迹</div>
+          <p class="hint">可选。手动引导优先，自动模式会先核对参考文件的时间、位置和地速。无时间的文件仅用于匹配形状。</p>
+          <button id="guideBtn" class="btn btn-guide">＋ 添加引导点</button>
+          <button id="clearGuides" class="btn btn-secondary">清空引导点</button>
+          <div id="guideList" class="scroll-list" style="margin-top:7px;"></div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--fp-border);">
+            <div id="fr24Drop" class="drop" style="padding:10px 8px;font-size:12px;">
+              导入参考航迹 · CSV / KML / GPX
+            </div>
+            <input id="fr24File" type="file" accept=".csv,.kml,.gpx" style="display:none">
+            <div id="fr24Info" class="stats hidden" style="margin-top:6px;"></div>
+            <div id="fr24Actions" class="row hidden" style="margin-top:6px;">
+              <button id="fr24ToGuidesBtn" type="button" class="btn btn-secondary btn-sm">转引导点</button>
+              <button id="fr24ClearBtn" type="button" class="btn btn-secondary btn-sm">清除参考</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">④ 补全参数</div>
+          <div class="row">
+            <div>
+              <label class="hint">目标间隔 · 秒</label>
+              <input id="interval" class="input" type="number" min="1" max="60" step="0.01" value="2.65">
+            </div>
+            <div>
+              <label class="hint">最小缺口 · 秒</label>
+              <input id="gapThreshold" class="input" type="number" min="1" max="3600" step="1" value="5">
+            </div>
+          </div>
+          <div style="margin-top:7px;">
+            <label class="hint">默认补齐线型</label>
+            <select id="interpMode" class="input">
+              <option value="auto" selected>自动 · 同步参考 / 邻近航向 / 大圆</option>
+              <option value="greatcircle">大圆直连（球面最短航线）</option>
+              <option value="smooth">航向平滑（贴合进出航向）</option>
+              <option value="linear">平面直线</option>
+            </select>
+          </div>
+          <label class="check" style="margin-top:8px;">
+            <input id="flightProfileToggle" type="checkbox" checked>
+            <span>三段式爬升 / 巡航 / 下降高度与速度剖面</span>
+          </label>
+          <label class="check" style="margin-top:5px;">
+            <input id="autoOptimizeToggle" type="checkbox" checked>
+            <span>仅平滑异常补点，保留原始锚点</span>
+          </label>
+          <button id="generate" class="btn btn-primary">生成补点并体检</button>
+          <div id="resultStats" class="stats hidden"></div>
+        </div>
+
+        <div id="validatorSection" class="section hidden">
+          <div class="section-title">
+            <span>⑤ 补点质检</span>
+            <button id="autoFixBtn" class="btn btn-warning btn-sm">智能优化</button>
+          </div>
+          <div id="evidence" aria-live="polite"></div>
+          <details id="replayCard">
+            <summary>用已知航迹检验补全误差</summary>
+            <p class="hint">从连续记录中暂时遮住一小段，用两侧定位按自动模式重算，再与原定位比较。每档最多 100 段，不使用外部参考或引导点。</p>
+            <button id="replayBtn" class="btn btn-secondary">开始遮挡测试</button>
+            <div id="replayReport" aria-live="polite"></div>
+          </details>
+          <div id="validatorReport" class="validator-card"></div>
+          <div class="chart-wrap">
+            <div class="chart-title">
+              <span>高程与地速</span>
+              <span class="chart-legend">蓝线海拔 m · 紫线地速 km/h</span>
+            </div>
+            <canvas id="chart" class="chart"></canvas>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+
+        <div id="postSection" class="section hidden">
+          <div class="section-title">
+            <span>⑥ 修剪补点</span>
+            <span>
+              <button id="undoBtn" class="btn btn-secondary btn-sm" disabled>↩ 撤销</button>
+              <button id="redoBtn" class="btn btn-secondary btn-sm" disabled>↪ 重做</button>
+            </span>
+          </div>
+          <button id="deleteMode" class="btn btn-secondary">点删补点</button>
+          <button id="rangeDeleteMode" class="btn btn-secondary">⬚ 框选删补点</button>
+          <button id="reoptimize" class="btn btn-primary">局部重优化</button>
+          <div id="deleteStats" class="stats hidden"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">⑦ 导出 CSV</div>
+          <label class="radio">
+            <input type="radio" name="output" value="new" checked>
+            <span>仅导出新增补点</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="output" value="all">
+            <span>原数据 + 新增补点合并</span>
+          </label>
+          <label class="check"><input type="checkbox" id="skipErrors" checked><span>导出与补丁篮跳过有严重异常的整段补点</span></label>
+          <div id="exportCount" class="hint" role="status"></div>
+          <label class="check"><input type="checkbox" id="annotateExport"><span>在 CSV 附加点来源、补全方法、高度依据和缺口时长</span></label>
+          <p class="hint">估算点的定位精度留空。勾选后，导出和补丁篮都保留来源标记，方便下次导入时区分实测与补点。</p>
+          <div class="row" style="margin-top:8px;">
+            <button id="addToBasketBtn" class="btn btn-primary" disabled>＋ 加入补丁篮</button>
+            <button id="download" class="btn btn-success" disabled>导出 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="dot" style="background:#64748b"></span>原始点　
+        <span class="dot" style="background:#f59e0b;border:1px solid #b45309"></span>飘点　
+        <span class="dot" style="background:#ff9500"></span>引导点　
+        <span class="dot" style="background:#68baff"></span>推算点　<span class="dot" style="background:#46e4be"></span>同步参考　
+        <span class="dot" style="background:#dc2626"></span>异常
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../js/aircraft-engine.js"></script>
+  <script src="../js/aircraft-validator.js"></script>
+  <script src="../js/flight-check.js"></script>
+  <script src="../js/aircraft-ui.js"></script>
+</body>
+</html>

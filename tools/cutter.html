@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="../js/frame-trust.js"></script>
+  <script src="../js/release-data.js"></script>
+  <script src="../js/map-settings.js"></script>
+  <script src="../js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>足迹同步截取助手 · Lifelong Journey</title>
+  <link rel="icon" type="image/svg+xml" href="../data/studio-mark.svg">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/editor.css">
+  <link rel="stylesheet" href="../css/studio-theme.css">
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="sidebar">
+    <div class="header">
+      <h1>足迹截取 / 剔除</h1>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-title">① 导入轨迹 CSV</div>
+        <div id="drop-zone" class="drop">
+          <span id="drop-text">点击或拖入 CSV</span>
+          <input id="file-input" type="file" accept=".csv" style="display:none">
+        </div>
+        <button id="useSharedMainBtn" class="btn btn-secondary hidden" style="margin-top:6px;">复用已加载主数据</button>
+        <div id="error-msg" class="error-msg hidden"></div>
+      </div>
+
+      <div id="controls" class="hidden">
+        <div class="section">
+          <div class="section-title">② 截取方式与选点</div>
+          <div class="seg-switch">
+            <button class="seg-option active" data-cut-mode="keep">保留选中段</button>
+            <button class="seg-option" data-cut-mode="remove">剔除选中段</button>
+          </div>
+          <div class="mode-buttons">
+            <button id="btn-set-start" class="mode-btn">地图选起点</button>
+            <button id="btn-set-end" class="mode-btn">地图选终点</button>
+          </div>
+          <div id="status-msg" class="hint">拖动滑块、改时间或点击地图选取起终点</div>
+        </div>
+
+        <div class="section">
+          <div class="slider-box">
+            <label style="color:#16a34a">起点</label>
+            <div class="fine-tune">
+              <button class="tune-btn" id="start-prev">◀ 上一点</button>
+              <input type="datetime-local" step="1" id="start-time-input">
+              <button class="tune-btn" id="start-next">下一点 ▶</button>
+            </div>
+            <input type="range" id="start-slider" value="0" min="0">
+          </div>
+
+          <div class="slider-box">
+            <label style="color:#dc2626">终点</label>
+            <div class="fine-tune">
+              <button class="tune-btn" id="end-prev">◀ 上一点</button>
+              <input type="datetime-local" step="1" id="end-time-input">
+              <button class="tune-btn" id="end-next">下一点 ▶</button>
+            </div>
+            <input type="range" id="end-slider" value="100" min="0">
+          </div>
+
+          <div id="sel-stats" class="stats"></div>
+          <button class="btn btn-primary" id="download-btn">导出截取 CSV</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/arcgis-topo.js"></script>
+  <script src="../js/user-profile.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/geo.js"></script>
+  <script src="../js/csv.js"></script>
+  <script src="../js/studio-bus.js"></script>
+  <script src="../js/cutter-ui.js"></script>
+</body>
+</html>

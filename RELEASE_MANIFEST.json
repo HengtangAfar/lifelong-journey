@@ -1,0 +1,1029 @@
+{
+  "format": "lifelong-journey-release-v1",
+  "version": "1.0.0",
+  "copied": [
+    {
+      "path": ".gitattributes",
+      "sha256": "678a2a095895318f3480e74216b1bb1446c9e809f3cbf90f1614fc43f3cb546e",
+      "bytes": 99
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "2d0d14c05be6c4ea833c6ae98f89ea85ed5415d9111fe382e1755f659421ce60",
+      "bytes": 1369
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "ec63dc190a9ce00338b68240106bcf6b8bda55f3114f5c09f5136a65e0d1df84",
+      "bytes": 1086
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "54d0a9589a17189c17746b70547bc5711192b2bbdfd6fedaead103ee644b23a0",
+      "bytes": 3805
+    },
+    {
+      "path": "README.md",
+      "sha256": "b09d2bc8c8090de7668304411a72ed0583de4b4f6cd46f4a910bbb156a887ed1",
+      "bytes": 12608
+    },
+    {
+      "path": "css/aircraft.css",
+      "sha256": "2ef9c3201f6a8b4da77b00b9edc9f2265aaa1d18477df9e255f192614b5f77db",
+      "bytes": 8496
+    },
+    {
+      "path": "css/common.css",
+      "sha256": "cc509fca428e26022737e54c5676d27b588a28da45b8b9ae8990d7fd374e956b",
+      "bytes": 5793
+    },
+    {
+      "path": "css/dual-sync.css",
+      "sha256": "f98bc70923bcf176871b062d9cd1416599bd2e9a397231530286ff9f79f4c69e",
+      "bytes": 7048
+    },
+    {
+      "path": "css/editor.css",
+      "sha256": "f9589874df26d7b57569b0ce2842679de9fcdd337b00e3c6e1276c275cef3fe2",
+      "bytes": 8746
+    },
+    {
+      "path": "css/environment.css",
+      "sha256": "1b370f15c347c7b85c69a91a0c36b580f051287c8912e411099494bea433ebab",
+      "bytes": 64464
+    },
+    {
+      "path": "css/home.css",
+      "sha256": "68b8459731c4f597adc75ad9f1b898061d05a56d01b3d124d1beef1ed6a72ecb",
+      "bytes": 35190
+    },
+    {
+      "path": "css/import-diagnostics.css",
+      "sha256": "1c3fddfdfb5d87518359c533b213bbaf1f242432705d67149acdc868054f14f3",
+      "bytes": 1829
+    },
+    {
+      "path": "css/journal.css",
+      "sha256": "cf01dee845967559727ef71bcb2d8b6f74aa7098153c053cb8efaa7777639f82",
+      "bytes": 8922
+    },
+    {
+      "path": "css/roam-insights.css",
+      "sha256": "f31f143f47e1daef36e545fdd96008b788da76d566791d553e5f80dfbfa403e4",
+      "bytes": 9921
+    },
+    {
+      "path": "css/roam-orbit.css",
+      "sha256": "6e50305d6d0cea507bbf5b8daf5fad27c66cde4fa7081e3857bcec7702b2fb56",
+      "bytes": 9350
+    },
+    {
+      "path": "css/source-drop.css",
+      "sha256": "cceeac346ced9deecda12808ce796f6c92b03a80f124eddbf9583596fc84ecc7",
+      "bytes": 1485
+    },
+    {
+      "path": "css/studio-theme.css",
+      "sha256": "b6725ad167afa6e040bbed0ad90bd6a22a4ca983e9a8e14835bce9e1828aa8be",
+      "bytes": 12221
+    },
+    {
+      "path": "css/viewer.css",
+      "sha256": "c67a9cf7826499b01981822b45aae243afbe5fbb3b1184973220ee39ed0983bf",
+      "bytes": 37125
+    },
+    {
+      "path": "css/workspace-shell.css",
+      "sha256": "ae5acb8a3e295f814cb5bde2f5202f06b71880e538ef3a94957db7551fed8eb1",
+      "bytes": 2365
+    },
+    {
+      "path": "css/wrapped.css",
+      "sha256": "92977b4414fff85b2354b3c721593e39681cf45854c21798dcef6884906c6dc4",
+      "bytes": 62994
+    },
+    {
+      "path": "data/distribution.json",
+      "sha256": "0ed73a2c4d5c7c551e0b02164fc9643256d61f0617f2adcca090ac1a1be0dd40",
+      "bytes": 8081
+    },
+    {
+      "path": "data/festivals.js",
+      "sha256": "464742c25cf96111c90e6def14f3575fc1e154d7716fce830e66ab9b52fa3cc8",
+      "bytes": 92680
+    },
+    {
+      "path": "data/globe-ne-atlas.js",
+      "sha256": "8f516542053581af5b0c10f36986fe8212b77753e70bfa9f1e5eabdaf9eea90d",
+      "bytes": 486618
+    },
+    {
+      "path": "data/studio-mark-porcelain.svg",
+      "sha256": "b08ef55d553943c238f2b6c97aa4917749f29001570f43c5b540796c14fa111c",
+      "bytes": 3878
+    },
+    {
+      "path": "data/studio-mark-white.svg",
+      "sha256": "b18c115d36b2be12d5fa03f8a341f3a93cf05f786944865952b7aa8f845fef7a",
+      "bytes": 1157
+    },
+    {
+      "path": "data/studio-mark.svg",
+      "sha256": "580401a9a7c1eb1a96fb22fbe7c99574e92a619a6d1532a9b8252c52a6d68340",
+      "bytes": 3805
+    },
+    {
+      "path": "data/studio-upload.svg",
+      "sha256": "0547021c484d90c500d7fb2a97817001b99282b006aab54f8383bc70c50fe2ea",
+      "bytes": 207
+    },
+    {
+      "path": "data/world-admin-poly.js",
+      "sha256": "7750cb4f96c3c247ab1746ced6db6a3644bf2f8842aed89078f7c58348cb754f",
+      "bytes": 2623157
+    },
+    {
+      "path": "data/world-cities.js",
+      "sha256": "2a3c6575c4060d4ea2ef376ab05746edfa427ca649b23fad3af1125ef22f8566",
+      "bytes": 907756
+    },
+    {
+      "path": "docs/DATA_SOURCES.md",
+      "sha256": "bb26b510f2eb2764386c1d1a3255febcc69aa821280b8385eae14918f3a9d4f6",
+      "bytes": 13267
+    },
+    {
+      "path": "docs/LOCAL_DATA.md",
+      "sha256": "8344663a650fa51231f02bc3a9c030ee8fe831c4b170994f48438a7c160eb982",
+      "bytes": 6183
+    },
+    {
+      "path": "index.html",
+      "sha256": "b0ca0d0513686739885ce542ec9a0df4eefd748b2ceb00c2749642cc2c5832f6",
+      "bytes": 40604
+    },
+    {
+      "path": "js/aircraft-engine.js",
+      "sha256": "e4c03920555a0376e4b8e5246e5256dc417d8ef62dbeeb0cfb11ecb0b393f2a3",
+      "bytes": 67381
+    },
+    {
+      "path": "js/aircraft-ui.js",
+      "sha256": "27acb1ee055109dd55c594cc75659738c4209d067fb6397e80debbea0d28a8bc",
+      "bytes": 44938
+    },
+    {
+      "path": "js/aircraft-validator.js",
+      "sha256": "85e30e477e63f58a0d23e24868f38ed17ada02d9593496d6181852a5816c94ea",
+      "bytes": 17166
+    },
+    {
+      "path": "js/ambient-audio.js",
+      "sha256": "d99a33f0ef0da07a62a026d823e18e6c0ec5543c715231303f51332613c661e6",
+      "bytes": 17291
+    },
+    {
+      "path": "js/anchor-ui.js",
+      "sha256": "ccf208c34ae04b2a2665bf6d7f477fc6b0ddf005ab4006f432abfe0914a3ed60",
+      "bytes": 55778
+    },
+    {
+      "path": "js/arcgis-topo.js",
+      "sha256": "e0529ce46a55088c1176b061d434b7dc72c21864157e2e3535d44a8345332a93",
+      "bytes": 19100
+    },
+    {
+      "path": "js/atlas-controls.js",
+      "sha256": "61cd25f055b8bae167593c8a626c63009a278b0e2669aed9a3a78918195c6b63",
+      "bytes": 8118
+    },
+    {
+      "path": "js/atlas-routes.js",
+      "sha256": "fab25213a04740b5cafa3f86b98bd199a81288ebe3841096751a3c3a4b9b7261",
+      "bytes": 6556
+    },
+    {
+      "path": "js/atlas-sky.js",
+      "sha256": "d03a12f3db4c222750b674e4e6377f9ed40f371d11d4ff94aa3aa7f6da7c68bf",
+      "bytes": 10638
+    },
+    {
+      "path": "js/atlas.js",
+      "sha256": "33dc343efb088b044b8edca33eceb18877e59b45f869466ea830ea4ee1678695",
+      "bytes": 20705
+    },
+    {
+      "path": "js/china-boundaries.js",
+      "sha256": "01df6ce765af09d04ddbff80a57039de6bf1158de42ee292c645fdf9d2eb5bfe",
+      "bytes": 1798
+    },
+    {
+      "path": "js/cleaner-ui.js",
+      "sha256": "3a65db76de0ab19c3993e7ba6832bb9b4ab3205da4e4b76064d6df45f450d223",
+      "bytes": 43798
+    },
+    {
+      "path": "js/config.js",
+      "sha256": "563c555d9c116c97bf1492fb47679040b3fd059e5fbe5f12aed4eb806abe38a8",
+      "bytes": 20964
+    },
+    {
+      "path": "js/csv.js",
+      "sha256": "01d1584319fbdc7049b1c71c4ff7ac3a3eab6aeae9cd09372f976bdf47024db5",
+      "bytes": 3858
+    },
+    {
+      "path": "js/cutter-ui.js",
+      "sha256": "5961d985203cc2ab119c0d827a49a99590ee1c464320e1450dbd3374a7484a41",
+      "bytes": 13208
+    },
+    {
+      "path": "js/data-status.js",
+      "sha256": "f2efc4d27e16362d63f5b6cf390c837981a3b12cd205d04a53310951f868076b",
+      "bytes": 4610
+    },
+    {
+      "path": "js/dual-sync-engine.js",
+      "sha256": "3ff926fea3a84e0d80885018b7e23ae1db782cdf7e8403cebf7fcd383b4e559b",
+      "bytes": 28025
+    },
+    {
+      "path": "js/dual-sync-ui.js",
+      "sha256": "eddbc29718d91c4dd5ff233f57473c7e342fb07d8f3920aa7602b16c65582c54",
+      "bytes": 34230
+    },
+    {
+      "path": "js/environment-achievements.js",
+      "sha256": "4484f24d592ad38a7550b74c3abeacf331a270b3b0924c8232f179bb47ffda8f",
+      "bytes": 40195
+    },
+    {
+      "path": "js/environment-analysis.js",
+      "sha256": "ec10d1c247e877fa8344c487a06a904d6435d43fb652ed0f68b4cd3f7d50b2d5",
+      "bytes": 36144
+    },
+    {
+      "path": "js/environment-basemap.js",
+      "sha256": "c1d95e17d5f85be54a57cdd5a7c74a0be7494dbeea895cb9c2fba8f8def411e0",
+      "bytes": 6532
+    },
+    {
+      "path": "js/environment-controls.js",
+      "sha256": "eebbb07a2708f1bf8b893c4f3b8255fb069d16507ab506c4e8a1493339e6f233",
+      "bytes": 93219
+    },
+    {
+      "path": "js/environment-data.js",
+      "sha256": "0e0b6ab8332c4c781aadfc149a51e79bccf99c20885c048a82c5cc2c2d508ef6",
+      "bytes": 17522
+    },
+    {
+      "path": "js/environment-map.js",
+      "sha256": "d719892dbbc9f17f0e437e2592e96490251688b065bba51b5504bb4cebe2ca19",
+      "bytes": 38256
+    },
+    {
+      "path": "js/environment-records.js",
+      "sha256": "dfb2d209ddc3a12890638b71534171c012ed53765cc4ec434bf7afe2adc21fd8",
+      "bytes": 8748
+    },
+    {
+      "path": "js/environment-sun.js",
+      "sha256": "bc401c69010ea5e554aaf1f31c86883bda0bbf52bf88a547db7ca871263dec24",
+      "bytes": 5534
+    },
+    {
+      "path": "js/environment-views.js",
+      "sha256": "53a45bf4e5c8a2fdc7bc43da2b31a039acb28f4b2166f019db43cfbb1092e221",
+      "bytes": 94024
+    },
+    {
+      "path": "js/environment-weather.js",
+      "sha256": "5cd9c7b54afa2db54da562338278edd87ca3cf4116dd83864f520baf20f45b52",
+      "bytes": 11473
+    },
+    {
+      "path": "js/festivals.js",
+      "sha256": "56927be89f05f38344c0350b8c8e0510e868467e5aaaba75bbd329215f7bf251",
+      "bytes": 2812
+    },
+    {
+      "path": "js/flight-check.js",
+      "sha256": "2f6f57e4333ee04b7824c3620f2647784b5234f52b6ab8b65a32ab9720ad0aeb",
+      "bytes": 2712
+    },
+    {
+      "path": "js/frame-trust.js",
+      "sha256": "67e48d757ed6b08c4f959dbdcee97cb02dd736f742792e683f8b9d5664faf63c",
+      "bytes": 2724
+    },
+    {
+      "path": "js/gazetteer.js",
+      "sha256": "269ab7d7df2fdf2953ae6b792729f05efe9c127e90a08a774ca219003d54347b",
+      "bytes": 16006
+    },
+    {
+      "path": "js/geo.js",
+      "sha256": "c3691f05e9e519d495675f17ebfa91cc07b606c17b3b20dcfb6bcfad0a78fea4",
+      "bytes": 38630
+    },
+    {
+      "path": "js/gpx-ui.js",
+      "sha256": "057db542873fe3f8f51cfca8fd55a7e9b524fbf43aee997d416c0f0631513ce3",
+      "bytes": 31772
+    },
+    {
+      "path": "js/import-diagnostics.js",
+      "sha256": "4829d7eca11c39f07036057af37f6ac50aae223a306cfd7a8e245c99b1e6a366",
+      "bytes": 8656
+    },
+    {
+      "path": "js/journal.js",
+      "sha256": "95025e1d1296682943a4753cb82a2f24e245166a5d14e9f278d80842a65c0283",
+      "bytes": 24794
+    },
+    {
+      "path": "js/local-cache.js",
+      "sha256": "0b9086f74215ad3b2b0e7ca340a6dda6c2b23e5ed1052501dedc1528e2ec0789",
+      "bytes": 7681
+    },
+    {
+      "path": "js/map-settings.js",
+      "sha256": "3b45fb260dfa8f9fbb132edafe61c66eba5649090780180b341c9a2b12633cd6",
+      "bytes": 2403
+    },
+    {
+      "path": "js/merge-ui.js",
+      "sha256": "3cfd60cc387198a3694a829b1641368e6dd05241fa4ea2dc4a6bd7652124da61",
+      "bytes": 11928
+    },
+    {
+      "path": "js/place-map.js",
+      "sha256": "e1d8042cdf9ddc28c1f59c9cc8d4d6c8e95c1dde4a883539e52d22618aa057fd",
+      "bytes": 6871
+    },
+    {
+      "path": "js/profile-homes.js",
+      "sha256": "c25a9ec80ea9fa40820920a3f6710d9fd8450eedee7782f7b74bc7ee91918045",
+      "bytes": 4155
+    },
+    {
+      "path": "js/profile-stays.js",
+      "sha256": "66d8b8c6b9221cd9b003e40deb46b7e72ab007323c76810259c9c92813e497a4",
+      "bytes": 4281
+    },
+    {
+      "path": "js/rail-review.js",
+      "sha256": "f88f816d26be290deccc13976672f600b6fca4494a1b9246cd1352bdd1473a32",
+      "bytes": 6867
+    },
+    {
+      "path": "js/region-map.js",
+      "sha256": "10460b03835c41e999a9f37920fdf10c58b4de1660a6244a1b4193ef846e1e85",
+      "bytes": 14504
+    },
+    {
+      "path": "js/release-data.js",
+      "sha256": "1cc460dfee66edb57575d68e5fbf79361d2658f12e8f0113c3b25647ce5de0a9",
+      "bytes": 608
+    },
+    {
+      "path": "js/roam-data.js",
+      "sha256": "d9fc1af02cf7fbd26606fb2d054def8da2faa66b353481358d9549fb296e774e",
+      "bytes": 14317
+    },
+    {
+      "path": "js/roam-insights.js",
+      "sha256": "7e6b633621f9c45016c0a850fcd0077119b354a7f01b9499e66e81b548fdee1c",
+      "bytes": 27661
+    },
+    {
+      "path": "js/roam-orbit.js",
+      "sha256": "30786a752f6085555c4f308c3c52f4a34cd7975ae28f3a45b5e9439d7288a188",
+      "bytes": 43326
+    },
+    {
+      "path": "js/roam-street-map.js",
+      "sha256": "be85dceab2c57a755eab3c0364eabfff8ab13625ef621dc790b9a76ad5319d8e",
+      "bytes": 6219
+    },
+    {
+      "path": "js/roam-week.js",
+      "sha256": "4f779581a879e76d3f33dff326f93776a1749f73791252498e1729c312dd6b53",
+      "bytes": 19430
+    },
+    {
+      "path": "js/source-drop.js",
+      "sha256": "036db46032ea1a26e9a81698f6bd28ff3c1e6ae575855750ed617efac4e2f39d",
+      "bytes": 4322
+    },
+    {
+      "path": "js/stay-achievements.js",
+      "sha256": "84ccbffee7a723173f5293c4ecad2ed1ba7f2d4650035922920d6666d6764052",
+      "bytes": 8308
+    },
+    {
+      "path": "js/stay-log.js",
+      "sha256": "3a89708a57722b28db2acad22972676a84a10d680e76e00506b2b6fbe13e21ce",
+      "bytes": 12777
+    },
+    {
+      "path": "js/studio-bus.js",
+      "sha256": "72a9e7dc975e26574f5b7f04f5ecebd3372329f1ffde507994ecd55d9bc2f457",
+      "bytes": 23955
+    },
+    {
+      "path": "js/theme.js",
+      "sha256": "1e977554379682a7bba3a734f641e64470852d3495b0e2e0c0f6277e5ac2fc48",
+      "bytes": 3360
+    },
+    {
+      "path": "js/trainlog-engine.js",
+      "sha256": "d3c132b3cecd4bfffd1486e41874aed71882f9049c7a5fe8a4971e1587d83c15",
+      "bytes": 31595
+    },
+    {
+      "path": "js/transit-batch-ui.js",
+      "sha256": "1f958820858bac2a5f7b172c22d833c215d32305a3c4227f42ad5d8707b45391",
+      "bytes": 44073
+    },
+    {
+      "path": "js/transport-places.js",
+      "sha256": "5bef8a628a601f9de4f7db47107516573671a4b3ae60850831b5ce33f32d62fe",
+      "bytes": 4929
+    },
+    {
+      "path": "js/travel-trends.js",
+      "sha256": "1f95381e8ceba88979f89ed1b1938195a86dcbd487b2f9a6b53318d92d2268ae",
+      "bytes": 5560
+    },
+    {
+      "path": "js/user-profile.js",
+      "sha256": "c7f04990eb44d9b3bcf04d0511dacf8ec2c370a3f9d87fc185be84ea4ed007ca",
+      "bytes": 14464
+    },
+    {
+      "path": "js/viewer-engine.js",
+      "sha256": "e4fb1980444849875c8c9718507cd3f09b2963e885b76c1737bdbaf0776df1da",
+      "bytes": 75857
+    },
+    {
+      "path": "js/viewer-globe.js",
+      "sha256": "2da8ecae6a254c58c2bcf0d46dc5df2f80c4b0ff4ce38fcf274d4fb1fbd069b1",
+      "bytes": 35735
+    },
+    {
+      "path": "js/viewer-renderer.js",
+      "sha256": "a399d32a33f6766532835c129907a084ce9cd6b158e33a7f9487eab94f301af6",
+      "bytes": 21129
+    },
+    {
+      "path": "js/viewer-ui.js",
+      "sha256": "dd9353b3dc6dbe5d67e8d2558fe6bdca0cc0d24a305db0167f5a0a100a5f339d",
+      "bytes": 113225
+    },
+    {
+      "path": "js/viewer-wrapped.js",
+      "sha256": "377070ebda2789f8f294b28976b950986c9c370733c2260a8438f6cdbdb0d6e7",
+      "bytes": 146234
+    },
+    {
+      "path": "js/wrapped-export.js",
+      "sha256": "7030aed0001d698827ef549ad5691332f97168c5c4ac6e57fdc11eebc55da65f",
+      "bytes": 95177
+    },
+    {
+      "path": "profile/README.md",
+      "sha256": "139225710a271945fce1219b06f5e18281d70b7fc95066662d30fa694bebbe1b",
+      "bytes": 970
+    },
+    {
+      "path": "profile/user-profile.js",
+      "sha256": "75254a866385f4c44663ff11f462f78002b115b60c5eb2c5c528953201831f23",
+      "bytes": 123
+    },
+    {
+      "path": "scripts/build-festivals.cjs",
+      "sha256": "f84837bd8a55b51cf4f1e89af149f498c8ac344d5942457aa8fc1a1e12f638db",
+      "bytes": 1288
+    },
+    {
+      "path": "scripts/build-provinces.cjs",
+      "sha256": "0be7d951b533ef26260824bbbf6a8bd2a37467b042cc1f0136375429c0f21174",
+      "bytes": 2640
+    },
+    {
+      "path": "scripts/build_boundaries.py",
+      "sha256": "787efedc9da7b567db120b6440b5d51615681753dc7d133f15f4bc20a3cd5d93",
+      "bytes": 38350
+    },
+    {
+      "path": "scripts/build_counties.py",
+      "sha256": "764807e8fef95181856b236fbdd7aa017dea2e425036f6efdf9c9700497bfe46",
+      "bytes": 2767
+    },
+    {
+      "path": "scripts/build_environment.py",
+      "sha256": "7c8ab70f148c1636702f324363f80afcb53d87242630b6556674ce5e6ebdd64e",
+      "bytes": 14036
+    },
+    {
+      "path": "scripts/build_extra_environment.py",
+      "sha256": "ba60207bc81b1f77be02edba1baedd5b5e6b5d198d9ef5e0f18bdda19db41503",
+      "bytes": 21950
+    },
+    {
+      "path": "scripts/build_tianditu.py",
+      "sha256": "f904a4ce8f4a71ea5541b9f3b00e1de190f5e9c0056f60810fad5e6a0a415368",
+      "bytes": 7251
+    },
+    {
+      "path": "scripts/build_transport_places.py",
+      "sha256": "6c5ac8f25b37a5f188cb4be2007d26cc50347359352d27ec2b8956222e9d58d9",
+      "bytes": 1838
+    },
+    {
+      "path": "scripts/download_regions.py",
+      "sha256": "d8e013e26d102621e29b331a03fd86a5acef306f3fa2e5e77d5593402319be9c",
+      "bytes": 6673
+    },
+    {
+      "path": "scripts/import_local_regions.py",
+      "sha256": "759a6599da950093f3eba8c3d7c49c595f3428c9a1dde0a1aeecf3db0fdbd6fa",
+      "bytes": 10988
+    },
+    {
+      "path": "scripts/local_data.py",
+      "sha256": "e8825fc2ec07799da2191eb4fba5976649ad7b2d7a7478a703e44940d0741f5b",
+      "bytes": 17279
+    },
+    {
+      "path": "scripts/prepare_release.py",
+      "sha256": "b9d10bfcbd391f7931ac797a940d4a9efdd218ccc9b953047cbd15b937716ff5",
+      "bytes": 15216
+    },
+    {
+      "path": "scripts/release_files.json",
+      "sha256": "5560195a3a939d112b1ebd77ee22e944ab87ec82508a6ab5b61032cef95b2fb8",
+      "bytes": 5815
+    },
+    {
+      "path": "scripts/requirements-geo.txt",
+      "sha256": "2adda646a7fae736d40802899af87f800b6070fefc5f4ee25d3e5bf097b8bae2",
+      "bytes": 120
+    },
+    {
+      "path": "tests/achievements.test.cjs",
+      "sha256": "482295f85e2855c1715077005791397c181a155b0be6877ff3be1df63ffe32d6",
+      "bytes": 40344
+    },
+    {
+      "path": "tests/atlas-alltime.test.cjs",
+      "sha256": "26c1ae22702308257cf7cf1ccdaca9ee084bf4f7c0e92d8a6c9a20ad071faa84",
+      "bytes": 6352
+    },
+    {
+      "path": "tests/atlas-daylight-review.test.cjs",
+      "sha256": "0cfe2b5ff23eb1e2c99ec33bd6b646562c81087303602bec1839be6a8904720e",
+      "bytes": 6792
+    },
+    {
+      "path": "tests/atlas-entry.test.cjs",
+      "sha256": "4139f26832212f34363684b10b8f7504a96b3de47ff9e55cfc74a7f40ba9aec4",
+      "bytes": 7479
+    },
+    {
+      "path": "tests/atlas-flight.test.cjs",
+      "sha256": "62b82a40791298c46589cafc65e95bdebf898879571ca4d4a3655953fa59ad67",
+      "bytes": 10790
+    },
+    {
+      "path": "tests/atlas-theme.browser.cjs",
+      "sha256": "89bed46894782d7f4cc55ee17c8e98df36ead764fde57f7f6aee585e318aef03",
+      "bytes": 9621
+    },
+    {
+      "path": "tests/atlas-ui.browser.cjs",
+      "sha256": "4195b498f8801e0913539e6f594765eec336e6cb688774da3ea9653a8ea04c29",
+      "bytes": 8626
+    },
+    {
+      "path": "tests/basemaps.test.cjs",
+      "sha256": "0782b43f84782b830e1d9fc00f571f626163d34deac795e3b04ea2a3309e6f96",
+      "bytes": 6765
+    },
+    {
+      "path": "tests/china-boundaries.browser.cjs",
+      "sha256": "8e6c15e17b85883cb213ea06dee770e12090011875e68afae2441cf8feecd755",
+      "bytes": 10377
+    },
+    {
+      "path": "tests/china-boundaries.test.cjs",
+      "sha256": "d02c974fa456cd8c721976bc4bde72baa8c4a51b5b246738a59c59a7e1010153",
+      "bytes": 9604
+    },
+    {
+      "path": "tests/city-quiz.test.cjs",
+      "sha256": "d183a44d49b24310bbac81db352ba12b1ef455035a982c4fc73220adcd58f1b9",
+      "bytes": 3397
+    },
+    {
+      "path": "tests/data-availability.test.cjs",
+      "sha256": "522e7c9c710b496c4769dab44370e55d21a2211d31ee3a1a6e55c2697968a5c6",
+      "bytes": 11972
+    },
+    {
+      "path": "tests/editor-maps.browser.cjs",
+      "sha256": "d93aefe0ecd70c104aabe7192bc2cbee7a92b275d88142fdad91648a48921d68",
+      "bytes": 11927
+    },
+    {
+      "path": "tests/festivals.test.cjs",
+      "sha256": "7607ae9d38aadf1db0f2b0f0ff696b57d03c4e3247cdcd13e67fa63f6336daa6",
+      "bytes": 5644
+    },
+    {
+      "path": "tests/gps-import-diagnostics.test.cjs",
+      "sha256": "43bc6ce6457985c46f22a8df2ad9d11b4c165d3fc7ddbc67dc3a6fe99ad949ee",
+      "bytes": 9260
+    },
+    {
+      "path": "tests/import-diagnostics.browser.cjs",
+      "sha256": "9a115c338c8a41c7b16ae8676349fa87324d865a01b650eeee6c8912a79f3432",
+      "bytes": 7517
+    },
+    {
+      "path": "tests/import-report.test.cjs",
+      "sha256": "493f70b895c34282577d2e24e97e0fa02af366cf66899c34ae848689b8b5b7c8",
+      "bytes": 2213
+    },
+    {
+      "path": "tests/import_local_regions.test.py",
+      "sha256": "a4d1dab2c2dbdb64e3879c44044a8816953ce7136699f05f63130ffa5be6bfde",
+      "bytes": 9460
+    },
+    {
+      "path": "tests/journal.test.cjs",
+      "sha256": "a6aabde1e3d75d6c9607482ea028eab3bffec5b7614b57ca98ad2b943f4469b3",
+      "bytes": 18128
+    },
+    {
+      "path": "tests/journeys.test.cjs",
+      "sha256": "88c9cfd8a30eacd5fe9c5be457f884a8c9f94e28e2af33837082431452891144",
+      "bytes": 15248
+    },
+    {
+      "path": "tests/ledger-import-diagnostics.test.cjs",
+      "sha256": "dce932a7ba51bcf3e8d99e7982e7c5be305d1660ac8f95b4ac67064fe282fbd2",
+      "bytes": 10084
+    },
+    {
+      "path": "tests/local-evidence.test.cjs",
+      "sha256": "d0354b35a2ed97872dad5e803fdb33362da12e19d6579594e7b74a73d6b240df",
+      "bytes": 14479
+    },
+    {
+      "path": "tests/local_data.test.py",
+      "sha256": "6d6fa80dbdacf0d5878955cc79c4f67c10e5e54b4f5bec5c075c112c16da7cbc",
+      "bytes": 6835
+    },
+    {
+      "path": "tests/map-settings.test.cjs",
+      "sha256": "477838203a19012952a5f95a1f3a1a5ab5a5ba92fec5885f17c61bf167ddc121",
+      "bytes": 3242
+    },
+    {
+      "path": "tests/metro.test.cjs",
+      "sha256": "7f0627f1cd0dc91b5b129b8bb7322da3fa52c997dedb21935478c34d3d667dfe",
+      "bytes": 4109
+    },
+    {
+      "path": "tests/nightlight.browser.cjs",
+      "sha256": "512a3cb9ef83473d3fe458a3d80e593f81aa53751e24cceedffdd1f186fe9de5",
+      "bytes": 4181
+    },
+    {
+      "path": "tests/nightlight.test.cjs",
+      "sha256": "38f71f399cd6b2349de42575e9ffa6a121ab71c9cae2f9c63d8c777600553be9",
+      "bytes": 5072
+    },
+    {
+      "path": "tests/place-map.test.cjs",
+      "sha256": "df69abcc16cf0651a613941d9c3d04c878b9b7ba73ef06b3625a9035610d6a2f",
+      "bytes": 1722
+    },
+    {
+      "path": "tests/profile-json.browser.cjs",
+      "sha256": "e65c465cd2544751a7bc8454d9048bf995e12e628aba511d0890dce9df2dafe7",
+      "bytes": 5374
+    },
+    {
+      "path": "tests/profile-json.test.cjs",
+      "sha256": "99ea20f2aa4769d8e19253c29471390623c9f51ce083197aed981069fe3bab75",
+      "bytes": 7626
+    },
+    {
+      "path": "tests/profile-layout.browser.cjs",
+      "sha256": "798184588949b5b650cd11e24e4897b708656fe520db3e09b78e55a89e52d5a3",
+      "bytes": 10491
+    },
+    {
+      "path": "tests/profile-migration.test.cjs",
+      "sha256": "69421d8edcb8c341f882c5588026988cd8c5bd1ace510076c794516dc7f32abd",
+      "bytes": 1117
+    },
+    {
+      "path": "tests/region-map.browser.cjs",
+      "sha256": "bc78671931f8e1b69b66eb8b30db3d15f92e2ae3ef5d5ee4021a9ea2018522ad",
+      "bytes": 6401
+    },
+    {
+      "path": "tests/region-map.test.cjs",
+      "sha256": "cfc288315c3abac2956ffacacc06b5683f2c2e55ca9884c270a8cbadfca18217",
+      "bytes": 7420
+    },
+    {
+      "path": "tests/regions.test.cjs",
+      "sha256": "e3b50b4f596de74f5871d04ec4c8ca6dea695a57badec614d5dfae4f15ef60a0",
+      "bytes": 12323
+    },
+    {
+      "path": "tests/release_distribution.test.py",
+      "sha256": "39d75abbe40c544c2a4634ad103408c844c3d9888924af131b773e5382238b1d",
+      "bytes": 18120
+    },
+    {
+      "path": "tests/security-settings.browser.cjs",
+      "sha256": "f371ec3430175fa3aae0418f5b662896fdd35416f1e836064fa062dabfa56ccc",
+      "bytes": 10766
+    },
+    {
+      "path": "tests/system-logic.browser.cjs",
+      "sha256": "e269deec748e8f00f20b5ce35355ead71df211e2a63d35e13657fcb32d452491",
+      "bytes": 6308
+    },
+    {
+      "path": "tests/trainlog-hover-security.browser.cjs",
+      "sha256": "7ee6cf8bfe2659f84447dba76f4ade1aa023ed18800a5f7adb568095a06b43ec",
+      "bytes": 5622
+    },
+    {
+      "path": "tests/travel.test.cjs",
+      "sha256": "95f355897c78fe07eb8d7bc624846a02ac4f56e7d36671f4dce727bd16650942",
+      "bytes": 3230
+    },
+    {
+      "path": "tests/visit-journal.browser.cjs",
+      "sha256": "6b8f662898101ddae0f1ce94648b76baf2af797ba07711793bf9ebf5f928c2d8",
+      "bytes": 8232
+    },
+    {
+      "path": "tests/water-ground.test.cjs",
+      "sha256": "17532b718e25d78e41e585fd53eb774d68adcbcf5cd2f6877a084165544d3db9",
+      "bytes": 1786
+    },
+    {
+      "path": "tests/water-names.test.cjs",
+      "sha256": "e2ebc39cc3aa4c8bbfd73b8cfb8693a2439a0352b19499693f137b55cd1bd349",
+      "bytes": 3398
+    },
+    {
+      "path": "tests/weather-progress.browser.cjs",
+      "sha256": "37c299dadda727e4e60ebdc64c80a4eaad12cc3bf72275dca5075e4409e9efc7",
+      "bytes": 16842
+    },
+    {
+      "path": "tests/weather.test.cjs",
+      "sha256": "8c9bbff473ef0b9e99282ed19ae1b90d7037642e14269822e67d458cf4021faf",
+      "bytes": 20352
+    },
+    {
+      "path": "tests/wrapped-summary.browser.cjs",
+      "sha256": "1846c1c462f2fb750a5650c2840b46f0cb01e6618bafc69b4fd443fce50f63c7",
+      "bytes": 13619
+    },
+    {
+      "path": "tools/aircraft.html",
+      "sha256": "1fba6ded64b1589753a4e3a25ba7002aeb8a11932afa642d1956f1f2ec1ea7d3",
+      "bytes": 9611
+    },
+    {
+      "path": "tools/anchor.html",
+      "sha256": "b740d5e7dc576d5417cc73aa743fd79e4a8c3782ddd33cb622c5ec0cb1b5e5b3",
+      "bytes": 8125
+    },
+    {
+      "path": "tools/cleaner.html",
+      "sha256": "b8ece9263f3952adb06aa9be9ef6ebf42af939eff81970e4dec27841fd130815",
+      "bytes": 10084
+    },
+    {
+      "path": "tools/csv-studio.html",
+      "sha256": "9f2d5a3fc9a197649303c84d833a9022451cd503caaf670f21f823ff01f46b2a",
+      "bytes": 3263
+    },
+    {
+      "path": "tools/cutter.html",
+      "sha256": "8fce9d5131ca4afed07ee07114c0cd3a82d3cf3a1099a91514451030ab6d5da0",
+      "bytes": 3439
+    },
+    {
+      "path": "tools/dual-sync.html",
+      "sha256": "13fc344a7be9a26b02278a90bdd7ae504457a474f0889c949e5752b83fe8955c",
+      "bytes": 9542
+    },
+    {
+      "path": "tools/gpx.html",
+      "sha256": "0f3442f7f6a5cee367605e727916cc1c42b92e5c31c8eb7712be03c1dfb9a36d",
+      "bytes": 5594
+    },
+    {
+      "path": "tools/merge.html",
+      "sha256": "0fb6f428670829ab850c01c2b0ab9d170a10be9614de7aa8fd561134fd5df24e",
+      "bytes": 2770
+    },
+    {
+      "path": "tools/transit-batch.html",
+      "sha256": "2a154119fe42c7f911ea1e87f92e956a9e9e912acad7287fb2e4ad630e9920ca",
+      "bytes": 10525
+    },
+    {
+      "path": "tools/transit.html",
+      "sha256": "a35d5d6ceab9c7f64e7e89f4f190805820f977862f09d6bc0e41944863c80cfa",
+      "bytes": 3551
+    },
+    {
+      "path": "tools/viewer.html",
+      "sha256": "b6ea550b2689ad09c9f4e51cebdcd5292b8aecad025c640e125f7dafa1f66858",
+      "bytes": 27752
+    },
+    {
+      "path": "vendor/README.md",
+      "sha256": "3d55cc8c45f6b6bc770545986c9f33554dea27e936181e3b2d57000cd5c0016c",
+      "bytes": 1097
+    },
+    {
+      "path": "vendor/leaflet/LICENSE",
+      "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb",
+      "bytes": 1395
+    },
+    {
+      "path": "vendor/leaflet/images/layers-2x.png",
+      "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
+      "bytes": 1259
+    },
+    {
+      "path": "vendor/leaflet/images/layers.png",
+      "sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+      "bytes": 696
+    },
+    {
+      "path": "vendor/leaflet/images/marker-icon-2x.png",
+      "sha256": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528",
+      "bytes": 2464
+    },
+    {
+      "path": "vendor/leaflet/images/marker-icon.png",
+      "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+      "bytes": 1466
+    },
+    {
+      "path": "vendor/leaflet/images/marker-shadow.png",
+      "sha256": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
+      "bytes": 618
+    },
+    {
+      "path": "vendor/leaflet/leaflet.css",
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+      "bytes": 14806
+    },
+    {
+      "path": "vendor/leaflet/leaflet.js",
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+      "bytes": 147552
+    },
+    {
+      "path": "vendor/lunar-javascript.LICENSE",
+      "sha256": "d9210caf1844dcf410095cea464b79800aad30dbd49df092076b9f0ddc015404",
+      "bytes": 1061
+    },
+    {
+      "path": "vendor/maplibre/LICENSE.txt",
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+      "bytes": 5984
+    },
+    {
+      "path": "vendor/maplibre/maplibre-gl.css",
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732",
+      "bytes": 70024
+    },
+    {
+      "path": "vendor/maplibre/maplibre-gl.js",
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9",
+      "bytes": 1060736
+    },
+    {
+      "path": "vendor/papaparse/LICENSE",
+      "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e",
+      "bytes": 1079
+    },
+    {
+      "path": "vendor/papaparse/papaparse.min.js",
+      "sha256": "b8e870c5d2b29772f10c9fa9a693c8b896aac8540ed6701e3cc6304c683febdb",
+      "bytes": 19469
+    },
+    {
+      "path": "vendor/turf/LICENSE",
+      "sha256": "f9b32b82fd5a1d3a990526d86da97f42fb805d9f4d9f978125c4679b674fce44",
+      "bytes": 1073
+    },
+    {
+      "path": "vendor/turf/turf.min.js",
+      "sha256": "d00f3e8ff8a8f9c103dad61c2fd4bb58143e1404aadfdf09e29b6db1a2de0a3f",
+      "bytes": 604610
+    },
+    {
+      "path": "vendor/tz-lookup/LICENSE",
+      "sha256": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+      "bytes": 6554
+    },
+    {
+      "path": "vendor/tz-lookup/tz.js",
+      "sha256": "17e81c4bd03d2a67f446fa4025a8453122f3b41c0f7f01c9f292235ddcd289ce",
+      "bytes": 73725
+    }
+  ],
+  "withheld": [
+    {
+      "path": "data/airport-places.js",
+      "reason": "原中文机场表的来源说明待补。使用者可在本机通过 OurAirports 另建机场表。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/cn-cities-poly.js",
+      "reason": "DataV/高德边界，未取得允许 GitHub 再分发的明确授权。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/cn-counties.js",
+      "reason": "DataV/高德边界，未取得允许 GitHub 再分发的明确授权。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/cn-provinces.js",
+      "reason": "由 DataV 城市边界派生，沿用源数据的授权限制。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/environment/basins.js",
+      "reason": "已核实 HydroSHEDS v1 许可允许附条件集成分发；当前 GitHub 包未落实终端许可、下游分发限制及记录等条件，首发暂缓。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/environment/boundaries.js",
+      "reason": "Natural Earth 可拆出；同包 FIR 服务项目说明仅供演示，无明确的公开再分发许可。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/environment/physical.js",
+      "reason": "RESOLVE 群系与 ESA 掩码可按署名条件处理；混包还需核实 DEM 逐源条件、NASA 夜光合成图署名并补齐声明。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/environment/terrain.js",
+      "reason": "ESA 2018 重分类服务、WorldPop、Beck 及 Stanford 气候镜像均标明 CC BY 4.0，Natural Earth 道路属公共领域。可在正式补齐随包署名、许可及修改说明后纳入。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/rail-places.js",
+      "reason": "未见 12306 整表再分发许可；2027-01-04 生效的条款明确要求书面许可。另含 DataV 城市范围，暂缓整表。",
+      "delivery": "placeholder"
+    },
+    {
+      "path": "data/cn-tianditu.js",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "delivery": "omit"
+    },
+    {
+      "path": "data/cn-tianditu-counties.js",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "delivery": "omit"
+    },
+    {
+      "path": "data/中国_省.geojson",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "delivery": "omit"
+    },
+    {
+      "path": "data/中国_市.geojson",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "delivery": "omit"
+    },
+    {
+      "path": "data/中国_县.geojson",
+      "reason": "用户提供的天地图可视化数据，仅用于本地模式；发布构建不携带此数据并切回原数据模式。",
+      "delivery": "omit"
+    }
+  ],
+  "unlistedSourceFiles": 0
+}
