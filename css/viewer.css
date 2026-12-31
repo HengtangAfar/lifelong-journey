@@ -1388,6 +1388,28 @@ body {
   background: #172439e8;
   border-radius: 10px;
 }
+.viewer-release-note {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 410;
+  margin: 0;
+  max-width: min(320px, calc(100vw - 28px));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .24);
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 7px 10px;
+}
+#welcomeOverlay:not(.hidden) ~ .viewer-release-note {
+  display: none;
+}
+@media (max-width: 960px) {
+  .viewer-release-note {
+    display: none;
+  }
+}
 .hud-panel input {
   accent-color: var(--hud-accent);
 }

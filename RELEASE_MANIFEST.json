@@ -89,8 +89,8 @@
     },
     {
       "path": "css/viewer.css",
-      "sha256": "c67a9cf7826499b01981822b45aae243afbe5fbb3b1184973220ee39ed0983bf",
-      "bytes": 37125
+      "sha256": "3dfb7fb0198104c6e628b8e2939f6191533c12df6b4a2de54b11f2abb2ec2103",
+      "bytes": 37599
     },
     {
       "path": "css/workspace-shell.css",
@@ -829,7 +829,7 @@
     },
     {
       "path": "tools/dual-sync.html",
-      "sha256": "13fc344a7be9a26b02278a90bdd7ae504457a474f0889c949e5752b83fe8955c",
+      "sha256": "cca8dc361db51939dd92300bce2419f95ca7999b92b432953e9da14e9fd58ec4",
       "bytes": 9542
     },
     {
@@ -844,7 +844,7 @@
     },
     {
       "path": "tools/transit-batch.html",
-      "sha256": "2a154119fe42c7f911ea1e87f92e956a9e9e912acad7287fb2e4ad630e9920ca",
+      "sha256": "0359b9ddba0c44d95f6af0f8ab1266a58fe88630e6b8bddb5dc819c87740e21e",
       "bytes": 10525
     },
     {
@@ -854,8 +854,8 @@
     },
     {
       "path": "tools/viewer.html",
-      "sha256": "b6ea550b2689ad09c9f4e51cebdcd5292b8aecad025c640e125f7dafa1f66858",
-      "bytes": 27752
+      "sha256": "ae3819a6bb75fd63852cc95e74e6cdd3157eece767a50fe94f06eb533499ffc6",
+      "bytes": 27767
     },
     {
       "path": "vendor/README.md",
