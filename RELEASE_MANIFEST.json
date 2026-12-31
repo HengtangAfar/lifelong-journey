@@ -14,8 +14,8 @@
     },
     {
       "path": "LICENSE",
-      "sha256": "ec63dc190a9ce00338b68240106bcf6b8bda55f3114f5c09f5136a65e0d1df84",
-      "bytes": 1086
+      "sha256": "21e4fd7d805fcc13147e5593abd36e175615e2b0f669d10b1ef807a6a335bc40",
+      "bytes": 1069
     },
     {
       "path": "NOTICE.md",
@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "b09d2bc8c8090de7668304411a72ed0583de4b4f6cd46f4a910bbb156a887ed1",
-      "bytes": 12608
+      "sha256": "761eed8b92e058caa9f2938e3262c034909062b9327ca062153221d2ac8d6735",
+      "bytes": 12086
     },
     {
       "path": "css/aircraft.css",

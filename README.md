@@ -191,6 +191,4 @@ python3 tests/local_data.test.py
 
 ## 许可证
 
-本项目原创代码、文档及原创界面图形采用 [MIT License](LICENSE)，版权署名为 `Lifelong Journey contributors`。允许使用、修改、分发和商用，须保留版权和许可声明；软件按原样提供，不作担保。
-
-`vendor/` 下的第三方库保留原作者版权和许可证；内置与可选数据按 [NOTICE.md](NOTICE.md)、[数据来源与许可](docs/DATA_SOURCES.md) 及 [分发清单](data/distribution.json) 分别处理。根目录 MIT 许可证不为第三方数据、在线底图服务或用户导入记录授予额外权利。个人数据和 API Key 不随发布副本分发。
+原创源码采用 [MIT License](LICENSE)，第三方依赖与数据许可见 [NOTICE.md](NOTICE.md)。
