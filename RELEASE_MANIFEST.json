@@ -34,8 +34,8 @@
     },
     {
       "path": "css/common.css",
-      "sha256": "cc509fca428e26022737e54c5676d27b588a28da45b8b9ae8990d7fd374e956b",
-      "bytes": 5793
+      "sha256": "720aa3edf03e10aea71e81ce0585788bd1510a3a4e9ada7e22e2a0af3795dbdd",
+      "bytes": 6279
     },
     {
       "path": "css/dual-sync.css",
@@ -89,8 +89,8 @@
     },
     {
       "path": "css/viewer.css",
-      "sha256": "3dfb7fb0198104c6e628b8e2939f6191533c12df6b4a2de54b11f2abb2ec2103",
-      "bytes": 37599
+      "sha256": "9723a59bfbaae8ba58b99875a60d8be529cb2193592196cd609ea3594c7025eb",
+      "bytes": 37608
     },
     {
       "path": "css/workspace-shell.css",
@@ -239,8 +239,8 @@
     },
     {
       "path": "js/data-status.js",
-      "sha256": "f2efc4d27e16362d63f5b6cf390c837981a3b12cd205d04a53310951f868076b",
-      "bytes": 4610
+      "sha256": "31832906ea4b49ad59a06c2d4b7dfc800357142dd58491aa32d4df65d87d26f0",
+      "bytes": 5325
     },
     {
       "path": "js/dual-sync-engine.js",

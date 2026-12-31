@@ -49,24 +49,38 @@
     }
     return absent.length?'发布版未附数据：'+absent.join('、')+'。相关统计或名称补全暂不可用，缺数据不代表未到访。':'';
   }
+  const DISMISS_KEY='fp_release_data_note_dismissed';
+  function isDismissed(){
+    try{return global.localStorage?.getItem(DISMISS_KEY)==='1';}catch{return false;}
+  }
+  function dismiss(){
+    try{global.localStorage?.setItem(DISMISS_KEY,'1');}catch{}
+    if(typeof document==='undefined')return;
+    for(const node of document.querySelectorAll('[data-release-data]'))node.hidden=true;
+  }
   let reviewURL='../docs/DATA_SOURCES.md';
   if(typeof document!=='undefined'&&document.currentScript?.src){
     try{reviewURL=new URL('../docs/DATA_SOURCES.md',document.currentScript.src).href;}catch{}
   }
   function refresh(){
     if(typeof document==='undefined')return;
+    const dismissed=isDismissed();
     for(const node of document.querySelectorAll('[data-release-data]')){
-      const text=summary(node.getAttribute('data-release-data')||'all');
+      const text=dismissed?'':summary(node.getAttribute('data-release-data')||'all');
       node.hidden=!text;node.replaceChildren();
       if(!text)continue;
+      const close=document.createElement('button');
+      close.type='button';close.className='release-data-close';close.textContent='×';
+      close.title='不再提示';close.setAttribute?.('aria-label','永久关闭此提示');
+      close.onclick=dismiss;
       const link=document.createElement('a');link.href=reviewURL;link.textContent='数据来源与许可';
       link.target='_blank';link.rel='noopener';
       const guide=document.createElement('a');guide.href=reviewURL.replace('DATA_SOURCES.md','LOCAL_DATA.md');
       guide.textContent='本地安装指南';guide.target='_blank';guide.rel='noopener';
-      node.append(document.createTextNode(text+' '),guide,document.createTextNode(' · '),link);
+      node.append(close,document.createTextNode(text+' '),guide,document.createTextNode(' · '),link);
     }
   }
-  FP.DataStatus={info,isOmitted,isLayerOmitted,available,summary,refresh};
+  FP.DataStatus={info,isOmitted,isLayerOmitted,available,summary,refresh,dismiss};
   if(typeof document!=='undefined'){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});
     else refresh();

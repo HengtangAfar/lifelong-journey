@@ -1400,7 +1400,7 @@ body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, .24);
   font-size: 11px;
   line-height: 1.5;
-  padding: 7px 10px;
+  padding: 7px 26px 7px 10px;
 }
 #welcomeOverlay:not(.hidden) ~ .viewer-release-note {
   display: none;

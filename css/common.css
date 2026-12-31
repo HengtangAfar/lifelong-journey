@@ -24,8 +24,9 @@
 }
 
 .release-data-note {
+  position: relative;
   margin: 10px 0;
-  padding: 9px 12px;
+  padding: 9px 28px 9px 12px;
   border: 1px solid var(--fp-border);
   border-radius: 9px;
   background: var(--fp-surface-2);
@@ -36,6 +37,28 @@
 }
 .release-data-note[hidden] { display: none; }
 .release-data-note a { color: var(--fp-blue); white-space: nowrap; }
+.release-data-close {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fp-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.release-data-close:hover {
+  color: var(--fp-ink);
+  background: color-mix(in srgb, var(--fp-ink) 10%, transparent);
+}
 
 /* The same tokens are inherited by every surface in the studio. */
 :root[data-theme='cosmos'] {
